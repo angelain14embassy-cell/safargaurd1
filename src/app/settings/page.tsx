@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
+import { ShieldCheck } from "lucide-react";
 
 export default function SettingsPage() {
     return (
@@ -75,6 +76,25 @@ export default function SettingsPage() {
                             <p className="text-sm text-muted-foreground">Add an extra layer of security to your account.</p>
                         </div>
                         <Button variant="outline">Enable</Button>
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Identity Verification</CardTitle>
+                    <CardDescription>Connect your DigiLocker account to verify your identity.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex flex-row items-center justify-between rounded-lg border p-4">
+                        <div className="space-y-0.5">
+                            <Label className="text-base flex items-center gap-2">
+                                <ShieldCheck className="w-5 h-5 text-green-600" />
+                                DigiLocker APAAR ID
+                            </Label>
+                            <p className="text-sm text-muted-foreground">Verify your identity as an Indian citizen for extra security and benefits.</p>
+                        </div>
+                        <Button variant="outline">Connect</Button>
                     </div>
                 </CardContent>
             </Card>
