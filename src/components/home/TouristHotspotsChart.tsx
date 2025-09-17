@@ -15,6 +15,7 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart';
+import { useTranslations } from 'next-intl';
 import { PieChart, Pie, Cell } from 'recharts';
 
 const chartData = [
@@ -52,11 +53,12 @@ const chartConfig = {
 };
 
 export function TouristHotspotsChart() {
+  const t = useTranslations('HomePage');
   return (
     <Card className="flex flex-col">
       <CardHeader>
-        <CardTitle className="font-headline">Top Tourist Hotspots</CardTitle>
-        <CardDescription>Monthly visitors (mock data)</CardDescription>
+        <CardTitle className="font-headline">{t('topHotspots')}</CardTitle>
+        <CardDescription>{t('hotspotsDescription')}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer

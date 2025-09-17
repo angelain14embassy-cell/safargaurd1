@@ -1,6 +1,16 @@
 {
   "HomePage": {
-    "title": "Home Dashboard"
+    "title": "Home Dashboard",
+    "yourPoints": "Your Points",
+    "badgesEarned": "Badges Earned",
+    "leaderboardRank": "Leaderboard Rank",
+    "safetyScore": "Safety Score",
+    "nearbySites": "Nearby Historical Sites",
+    "emergencySOS": "Emergency SOS",
+    "sosDescription": "Press and hold the button in case of an emergency. Your location will be sent to our response team.",
+    "leaderboard": "Leaderboard",
+    "topHotspots": "Top Tourist Hotspots",
+    "hotspotsDescription": "Monthly visitors (mock data)"
   },
   "Sidebar": {
     "home": "Home",

@@ -1,15 +1,25 @@
 {
   "HomePage": {
-    "title": "Home Dashboard"
+    "title": "Start-Dashboard",
+    "yourPoints": "Ihre Punkte",
+    "badgesEarned": "Verdiente Abzeichen",
+    "leaderboardRank": "Ranglistenplatz",
+    "safetyScore": "Sicherheitsbewertung",
+    "nearbySites": "Historische Stätten in der Nähe",
+    "emergencySOS": "Notfall-SOS",
+    "sosDescription": "Drücken und halten Sie im Notfall die Taste. Ihr Standort wird an unser Einsatzteam gesendet.",
+    "leaderboard": "Bestenliste",
+    "topHotspots": "Top-Touristen-Hotspots",
+    "hotspotsDescription": "Monatliche Besucher (Scheindaten)"
   },
   "Sidebar": {
-    "home": "Home",
-    "incidents": "Incidents",
-    "explore": "Explore",
-    "profile": "Profile",
-    "leaderboard": "Leaderboard",
-    "documents": "Documents",
-    "scan_qr": "Scan QR",
-    "settings": "Settings"
+    "home": "Startseite",
+    "incidents": "Vorfälle",
+    "explore": "Erkunden",
+    "profile": "Profil",
+    "leaderboard": "Bestenliste",
+    "documents": "Dokumente",
+    "scan_qr": "QR scannen",
+    "settings": "Einstellungen"
   }
 }

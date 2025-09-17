@@ -26,7 +26,7 @@ export default function Home() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Your Points</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('yourPoints')}</CardTitle>
             <Flame className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -38,7 +38,7 @@ export default function Home() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Badges Earned</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('badgesEarned')}</CardTitle>
             <Trophy className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -49,7 +49,7 @@ export default function Home() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Leaderboard Rank
+              {t('leaderboardRank')}
             </CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -60,7 +60,7 @@ export default function Home() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Safety Score</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('safetyScore')}</CardTitle>
             <Shield className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -73,7 +73,7 @@ export default function Home() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="lg:col-span-4">
           <CardHeader>
-            <CardTitle className="font-headline">Nearby Historical Sites</CardTitle>
+            <CardTitle className="font-headline">{t('nearbySites')}</CardTitle>
           </CardHeader>
           <CardContent className="pl-2">
             <HistoricalSiteMap />
@@ -81,11 +81,11 @@ export default function Home() {
         </Card>
         <Card className="lg:col-span-3 flex flex-col">
           <CardHeader className="pb-4">
-            <CardTitle className="font-headline">Emergency SOS</CardTitle>
+            <CardTitle className="font-headline">{t('emergencySOS')}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-1 flex-col items-center justify-center text-center p-6">
             <p className="mb-4 text-muted-foreground">
-              Press and hold the button in case of an emergency. Your location will be sent to our response team.
+              {t('sosDescription')}
             </p>
             <SosButton />
           </CardContent>
@@ -96,7 +96,7 @@ export default function Home() {
         <TouristHotspotsChart />
         <Card className="lg:col-span-1">
           <CardHeader>
-            <CardTitle className="font-headline">Leaderboard</CardTitle>
+            <CardTitle className="font-headline">{t('leaderboard')}</CardTitle>
           </CardHeader>
           <CardContent>
           <div className="space-y-4">

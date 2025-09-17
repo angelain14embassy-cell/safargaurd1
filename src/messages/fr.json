@@ -1,6 +1,16 @@
 {
   "HomePage": {
-    "title": "Tableau de bord d'accueil"
+    "title": "Tableau de bord d'accueil",
+    "yourPoints": "Vos Points",
+    "badgesEarned": "Badges Gagnés",
+    "leaderboardRank": "Classement",
+    "safetyScore": "Score de Sécurité",
+    "nearbySites": "Sites Historiques à Proximité",
+    "emergencySOS": "SOS d'Urgence",
+    "sosDescription": "Appuyez et maintenez le bouton en cas d'urgence. Votre position sera envoyée à notre équipe d'intervention.",
+    "leaderboard": "Classement",
+    "topHotspots": "Meilleurs Sites Touristiques",
+    "hotspotsDescription": "Visiteurs mensuels (données fictives)"
   },
   "Sidebar": {
     "home": "Accueil",

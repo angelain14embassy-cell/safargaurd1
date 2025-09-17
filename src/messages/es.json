@@ -1,6 +1,16 @@
 {
   "HomePage": {
-    "title": "Panel de Inicio"
+    "title": "Panel de Inicio",
+    "yourPoints": "Tus Puntos",
+    "badgesEarned": "Insignias Ganadas",
+    "leaderboardRank": "Rango en la Clasificación",
+    "safetyScore": "Puntuación de Seguridad",
+    "nearbySites": "Sitios Históricos Cercanos",
+    "emergencySOS": "SOS de Emergencia",
+    "sosDescription": "Mantenga presionado el botón en caso de una emergencia. Su ubicación será enviada a nuestro equipo de respuesta.",
+    "leaderboard": "Clasificación",
+    "topHotspots": "Principales Puntos Turísticos",
+    "hotspotsDescription": "Visitantes mensuales (datos simulados)"
   },
   "Sidebar": {
     "home": "Inicio",

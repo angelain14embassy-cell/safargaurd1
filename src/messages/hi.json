@@ -1,6 +1,16 @@
 {
   "HomePage": {
-    "title": "होम डैशबोर्ड"
+    "title": "होम डैशबोर्ड",
+    "yourPoints": "आपके अंक",
+    "badgesEarned": "अर्जित बैज",
+    "leaderboardRank": "लीडरबोर्ड रैंक",
+    "safetyScore": "सुरक्षा स्कोर",
+    "nearbySites": "आस-पास के ऐतिहासिक स्थल",
+    "emergencySOS": "आपातकालीन एसओएस",
+    "sosDescription": "आपातकाल की स्थिति में बटन को दबाकर रखें। आपका स्थान हमारी प्रतिक्रिया टीम को भेज दिया जाएगा।",
+    "leaderboard": "लीडरबोर्ड",
+    "topHotspots": "शीर्ष पर्यटक आकर्षण",
+    "hotspotsDescription": "मासिक आगंतुक (मॉक डेटा)"
   },
   "Sidebar": {
     "home": "होम",
