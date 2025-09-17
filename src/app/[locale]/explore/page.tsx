@@ -20,8 +20,8 @@ import { MapPin } from 'lucide-react';
 export default function ExplorePage() {
   const { latitude, longitude, error, loading } = useGeolocation();
 
-  // Removed useMemo to ensure sorting happens on every render after location is available.
-  const sortedSites =
+  // Calculate distances and filter sites to be within 1km to 100km
+  const nearbySites =
     !loading && latitude && longitude
       ? historicalSites
           .map((site) => ({
@@ -31,6 +31,7 @@ export default function ExplorePage() {
               site.location
             ),
           }))
+          .filter((site) => site.distance >= 1 && site.distance <= 100)
           .sort((a, b) => a.distance - b.distance)
       : [];
 
@@ -42,7 +43,7 @@ export default function ExplorePage() {
             Explore Nearby Historical Sites
           </h2>
           <p className="text-muted-foreground">
-            Discover the rich history around you, sorted by distance.
+            Discover historical sites between 1km and 100km away.
           </p>
         </div>
       </div>
@@ -65,9 +66,9 @@ export default function ExplorePage() {
         </Alert>
       )}
 
-      {!loading && !error && (
+      {!loading && !error && nearbySites.length > 0 && (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {sortedSites.map((site) => {
+          {nearbySites.map((site) => {
             const image = PlaceHolderImages.find((p) => p.id === site.imageId);
             return (
               <Link href={`/explore/${site.id}`} key={site.id}>
@@ -98,6 +99,16 @@ export default function ExplorePage() {
             );
           })}
         </div>
+      )}
+      
+      {!loading && !error && nearbySites.length === 0 && (
+        <Alert>
+            <MapPin className="h-4 w-4" />
+            <AlertTitle>No Sites Found Nearby</AlertTitle>
+            <AlertDescription>
+                There are no historical sites from our list within 100km of your current location.
+            </AlertDescription>
+        </Alert>
       )}
     </div>
   );
