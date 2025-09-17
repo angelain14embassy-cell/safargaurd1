@@ -7,8 +7,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useUserId } from "@/lib/hooks";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { badges, userBadges } from "@/lib/data";
-import { Trophy } from "lucide-react";
+import { QrCode, Trophy } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import QRCode from "react-qr-code";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button";
 
 export default function ProfilePage() {
     const userId = useUserId();
@@ -28,9 +38,36 @@ export default function ProfilePage() {
                         </Avatar>
                         <h3 className="text-xl font-semibold font-headline">gigi</h3>
                         <p className="text-sm text-muted-foreground">Level 5 Traveler</p>
-                        <div className="text-xs text-muted-foreground mt-2 break-all">
-                            ID: {userId ? userId : <Skeleton className="h-4 w-32 inline-block" />}
-                        </div>
+                        
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <Button variant="ghost" className="mt-2 text-xs text-muted-foreground h-auto p-1">
+                                    {userId ? (
+                                        <div className="flex items-center gap-2">
+                                            <QrCode className="w-4 h-4" />
+                                            <span>{userId}</span>
+                                        </div>
+                                    ) : (
+                                        <Skeleton className="h-4 w-32" />
+                                    )}
+                                </Button>
+                            </DialogTrigger>
+                            {userId && (
+                                <DialogContent className="sm:max-w-md">
+                                    <DialogHeader>
+                                        <DialogTitle>My Unique ID</DialogTitle>
+                                        <DialogDescription>
+                                            Share this QR code for secure check-ins and identity verification.
+                                        </DialogDescription>
+                                    </DialogHeader>
+                                    <div className="bg-white p-4 rounded-md flex items-center justify-center">
+                                        <QRCode value={userId} size={256} />
+                                    </div>
+                                    <p className="text-xs text-center text-muted-foreground break-all">{userId}</p>
+                                </DialogContent>
+                            )}
+                        </Dialog>
+
                         <div className="mt-4 flex gap-2">
                             <Badge>Points: 1,250</Badge>
                             <Badge variant="secondary">Rank: #12</Badge>

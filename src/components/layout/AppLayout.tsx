@@ -23,7 +23,6 @@ import {
   Users,
   Search,
   Grid3x3,
-  KeyRound,
 } from "lucide-react";
 import { Link, usePathname } from "@/navigation";
 import { Header } from "./Header";
@@ -38,7 +37,6 @@ const menuItems = [
   { href: "/leaderboard", label: "leaderboard", icon: Users },
   { href: "/documents", label: "documents", icon: FileScan },
   { href: "/scanner", label: "scan_qr", icon: QrCode },
-  { href: "/id-generator", label: "id_generator", icon: KeyRound },
   { href: "/settings", label: "settings", icon: Settings },
 ];
 
