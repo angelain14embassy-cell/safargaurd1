@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useGeolocation } from '@/lib/hooks';
@@ -7,7 +8,7 @@ import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { Skeleton } from '../ui/skeleton';
 import { MapPin } from 'lucide-react';
 import { historicalSites } from '@/lib/data';
-import { Link } from 'next-intl';
+import { Link } from '@/navigation';
 import { Button } from '../ui/button';
 
 export function HistoricalSiteMap() {
