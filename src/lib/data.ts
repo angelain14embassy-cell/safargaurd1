@@ -37,10 +37,10 @@ export type LeaderboardUser = {
 export const leaderboard: LeaderboardUser[] = [
   { id: 'user-1', rank: 1, name: 'Rhea', points: 8600, avatar: 'avatar-gia', badge: 'Globetrotter', nationality: 'Indian', flag: '🇮🇳' },
   { id: 'user-2', rank: 2, name: 'Angela', points: 8450, avatar: 'avatar-1', badge: 'Globetrotter', nationality: 'German', flag: '🇩🇪' },
-  { id: 'user-3', rank: 3, name: 'Muskan', points: 8100, avatar: 'avatar-2', badge: 'Adventurer', nationality: 'Japanese', flag: '🇯🇵' },
+  { id: 'user-6', rank: 3, name: 'Archana', points: 8100, avatar: 'avatar-5', badge: 'Traveler', nationality: 'Indian', flag: '🇮🇳' },
   { id: 'user-4', rank: 4, name: 'Kanak', points: 7800, avatar: 'avatar-3', badge: 'Explorer', nationality: 'Brazilian', flag: '🇧🇷' },
   { id: 'user-5', rank: 5, name: 'Diya', points: 7500, avatar: 'avatar-4', badge: 'Explorer', nationality: 'American', flag: '🇺🇸' },
-  { id: 'user-6', rank: 6, name: 'Archana', points: 7200, avatar: 'avatar-5', badge: 'Traveler', nationality: 'Indian', flag: '🇮🇳' },
+  { id: 'user-3', rank: 6, name: 'Muskan', points: 7200, avatar: 'avatar-2', badge: 'Adventurer', nationality: 'Japanese', flag: '🇯🇵' },
   { id: 'user-7', rank: 7, name: 'Dharya', points: 6900, avatar: 'avatar-6', badge: 'Traveler', nationality: 'French', flag: '🇫🇷' },
 ];
 
