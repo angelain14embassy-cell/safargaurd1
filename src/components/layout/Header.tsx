@@ -17,6 +17,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Bell, Languages, Check } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
+import Link from "next/link";
 
 const supportedLanguages = [
     { code: 'en', name: 'English' },
@@ -95,13 +96,21 @@ export function Header() {
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+                <Link href="/profile">Profile</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+                <Link href="/settings">Settings</Link>
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Logout</DropdownMenuItem>
             <DropdownMenuSeparator />
             <div className="px-2 py-1.5 text-xs text-muted-foreground">
-              User ID: {userId ? `${userId.slice(0, 8)}...` : <span className="animate-pulse">...</span>}
+              User ID: {userId ? (
+                  <>{`${userId.slice(0, 8)}...`}</>
+                ) : (
+                  <span className="animate-pulse">...</span>
+              )}
             </div>
           </DropdownMenuContent>
         </DropdownMenu>

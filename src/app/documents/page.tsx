@@ -1,3 +1,4 @@
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,7 +51,9 @@ export default function DocumentsPage() {
                                         <Badge variant={doc.status === 'Verified' ? 'default' : 'secondary'}>{doc.status}</Badge>
                                     </TableCell>
                                     <TableCell className="text-right">
-                                        <Button variant="outline" size="sm">View</Button>
+                                        <Button variant="outline" size="sm" asChild>
+                                            <Link href="#">View</Link>
+                                        </Button>
                                     </TableCell>
                                 </TableRow>
                             ))}
