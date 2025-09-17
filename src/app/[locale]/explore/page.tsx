@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { historicalSites } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
-import { Link } from 'next-intl';
+import { Link } from '@/navigation';
 
 export default function ExplorePage() {
     return (
