@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { CheckCircle, ShieldCheck } from "lucide-react";
 import {
@@ -19,7 +18,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function SettingsPage() {
@@ -27,6 +26,10 @@ export default function SettingsPage() {
     const [isVerified, setIsVerified] = useState(false);
     const { toast } = useToast();
     const [is2faEnabled, setIs2faEnabled] = useState(false);
+
+    useEffect(() => {
+        setIs2faEnabled(false);
+    }, []);
 
     const handleVerification = () => {
         // This is a mock verification. In a real app, this would call a backend service.
@@ -98,6 +101,13 @@ export default function SettingsPage() {
                     <CardDescription>Manage your security settings.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
+                     <div className="flex flex-row items-center justify-between rounded-lg border p-4">
+                        <div className="space-y-0.5">
+                            <Label className="text-base">Two-Factor Authentication</Label>
+                            <p className="text-sm text-muted-foreground">Add an extra layer of security to your account.</p>
+                        </div>
+                        <Switch checked={is2faEnabled} onCheckedChange={setIs2faEnabled} />
+                    </div>
                     <div className="space-y-2">
                         <Label htmlFor="current-password">Current Password</Label>
                         <Input id="current-password" type="password" />
