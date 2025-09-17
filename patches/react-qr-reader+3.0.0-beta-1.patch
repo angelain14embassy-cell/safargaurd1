@@ -1,0 +1,15 @@
+diff --git a/node_modules/react-qr-reader/package.json b/node_modules/react-qr-reader/package.json
+index 017425e..e79c6d3 100644
+--- a/node_modules/react-qr-reader/package.json
++++ b/node_modules/react-qr-reader/package.json
+@@ -62,7 +62,7 @@
+     "react": ">=16.8.0",
+     "react-dom": ">=16.8.0"
+   },
+   "peerDependencies": {
+-    "react": "^16.8.0 || ^17.0.0",
+-    "react-dom": "^16.8.0 || ^17.0.0"
++    "react": "^16.8.0 || ^17.0.0 || ^18.0.0",
++    "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0"
+   }
+ }

@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { QrCode, ScanLine, CheckCircle, XCircle } from 'lucide-react';
+import { QrCode, CheckCircle, XCircle } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,45 +13,88 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import dynamic from 'next/dynamic';
 import { Skeleton } from '@/components/ui/skeleton';
-
-const QrScanner = dynamic(() => import('react-qr-scanner'), {
-  ssr: false,
-  loading: () => <Skeleton className="w-full h-full" />,
-});
-
+import { useToast } from '@/hooks/use-toast';
+import jsQR from 'jsqr';
 
 export default function ScannerPage() {
   const [result, setResult] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const [showDialog, setShowDialog] = useState(false);
-
-  const handleScan = (data: { text: string } | null) => {
-    if (result) return; // Already have a result, do nothing.
-
-    if (data && data.text) {
-      setResult(data.text);
-      setError(null);
-      setShowDialog(true);
-    }
-  };
-
-  const handleError = (err: any) => {
-    console.error(err);
-    if (error) return; // Don't set error if one is already shown
-    if (err?.name === 'NotAllowedError') {
-        setError('Camera access was denied. Please enable it in your browser settings.');
-    } else {
-        setError('Could not access the camera. Please ensure it is not being used by another application.');
-    }
-  }
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const { toast } = useToast();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animationFrameId = useRef<number>();
 
   const resetScanner = () => {
     setResult(null);
-    setError(null);
     setShowDialog(false);
+    if(hasCameraPermission){
+      requestAnimationFrame(tick);
+    }
   }
+
+  const tick = () => {
+    if (videoRef.current && videoRef.current.readyState === videoRef.current.HAVE_ENOUGH_DATA) {
+      if (canvasRef.current) {
+        const canvas = canvasRef.current;
+        const video = videoRef.current;
+        const context = canvas.getContext('2d');
+
+        if(context) {
+          canvas.height = video.videoHeight;
+          canvas.width = video.videoWidth;
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+          const code = jsQR(imageData.data, imageData.width, imageData.height, {
+            inversionAttempts: 'dontInvert',
+          });
+
+          if (code && code.data) {
+            setResult(code.data);
+            setShowDialog(true);
+            return; // Stop scanning
+          }
+        }
+      }
+    }
+    animationFrameId.current = requestAnimationFrame(tick);
+  };
+
+  useEffect(() => {
+    const getCameraPermission = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        setHasCameraPermission(true);
+
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+        animationFrameId.current = requestAnimationFrame(tick);
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        setHasCameraPermission(false);
+        toast({
+          variant: 'destructive',
+          title: 'Camera Access Denied',
+          description: 'Please enable camera permissions in your browser settings to use this app.',
+        });
+      }
+    };
+
+    getCameraPermission();
+
+    return () => {
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
+      if (videoRef.current && videoRef.current.srcObject) {
+        const stream = videoRef.current.srcObject as MediaStream;
+        stream.getTracks().forEach(track => track.stop());
+      }
+    };
+  }, []);
+
 
   return (
     <div className="h-full w-full bg-black text-white flex flex-col items-center justify-center relative overflow-hidden p-4">
@@ -64,34 +107,37 @@ export default function ScannerPage() {
         </h2>
         <p className="text-white/70 text-sm mb-6">Position a QR code inside the frame to scan it.</p>
         
-        <div className="w-full aspect-square max-w-sm rounded-2xl overflow-hidden relative border-4 border-dashed border-white/50">
-          {!result ? (
-            <>
-              <QrScanner
-                delay={300}
-                onError={handleError}
-                onScan={handleScan}
-                style={{ width: '100%', height: '100%' }}
-                constraints={{ video: { facingMode: 'environment' } }}
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-full aspect-square max-w-sm rounded-2xl overflow-hidden relative border-4 border-dashed border-white/50 bg-gray-900">
+           {hasCameraPermission === null && <Skeleton className="w-full h-full" />}
+           
+           {hasCameraPermission === false && (
+                <div className="w-full h-full bg-black flex items-center justify-center p-4">
+                    <Alert variant="destructive">
+                        <XCircle className="h-4 w-4" />
+                        <AlertTitle>Camera Access Required</AlertTitle>
+                        <AlertDescription>
+                        Please allow camera access in your browser settings to use the scanner.
+                        </AlertDescription>
+                    </Alert>
+                </div>
+            )}
+          
+          <video ref={videoRef} className="w-full h-full object-cover" autoPlay playsInline muted hidden={result !== null || hasCameraPermission !== true}></video>
+          <canvas ref={canvasRef} style={{ display: 'none' }} />
+
+
+          {!result && hasCameraPermission && (
+             <div className="absolute inset-0 flex items-center justify-center">
                   <div className="absolute top-0 w-full h-1 bg-sky-400 shadow-[0_0_15px_3px_#87CEEB] animate-scan-line"></div>
               </div>
-            </>
-          ) : (
+          )}
+
+          {result && (
             <div className="w-full h-full bg-black flex items-center justify-center">
                 <CheckCircle className="w-24 h-24 text-green-500" />
             </div>
           )}
         </div>
-        
-        {error && !result && (
-            <Alert variant="destructive" className="mt-6">
-                <XCircle className="h-4 w-4" />
-                <AlertTitle>Scanning Error</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
-            </Alert>
-        )}
 
       </div>
       
