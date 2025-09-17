@@ -21,6 +21,7 @@ import {
   QrCode,
   Users,
   Search,
+  Grid3x3,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -47,7 +48,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <div className="bg-primary rounded-md p-2 flex items-center justify-center">
-              <ShieldAlert className="w-6 h-6 text-primary-foreground" />
+              <Grid3x3 className="w-6 h-6 text-primary-foreground" />
             </div>
             <h1 className="text-xl font-bold font-headline">SAFARGAURD</h1>
           </div>
