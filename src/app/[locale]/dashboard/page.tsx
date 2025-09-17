@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
+import { LocalNews } from '@/components/dashboard/LocalNews';
 
 const IncidentList = dynamic(() => import('@/components/dashboard/IncidentList').then(mod => mod.IncidentList), {
   ssr: false,
@@ -27,9 +28,16 @@ export default function DashboardPage() {
         </h2>
       </div>
       <p className="text-muted-foreground">
-        Live feed of all incoming SOS alerts. High priority incidents are marked in red.
+        Live feed of all incoming SOS alerts and recent local news.
       </p>
-      <IncidentList />
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <div className="lg:col-span-5">
+           <IncidentList />
+        </div>
+        <div className="lg:col-span-2">
+           <LocalNews />
+        </div>
+      </div>
     </div>
   );
 }
