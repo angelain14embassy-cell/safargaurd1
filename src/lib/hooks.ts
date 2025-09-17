@@ -1,4 +1,5 @@
-"use client";
+
+'use client';
 
 import { useState, useEffect } from "react";
 
@@ -6,7 +7,7 @@ import { useState, useEffect } from "react";
 const generateId = () => `user_${new Date().getTime()}_${Math.random().toString(36).substring(2, 9)}`;
 
 export function useUserId() {
-  const [userId, setUserId] = useState<string>("");
+  const [userId, setUserId] = useState<string | null>(null);
 
   useEffect(() => {
     let storedUserId = localStorage.getItem("safargaurd_userId");

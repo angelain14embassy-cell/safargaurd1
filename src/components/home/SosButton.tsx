@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -25,6 +26,15 @@ export function SosButton() {
   const [isSending, setIsSending] = useState(false);
 
   const handleSos = async () => {
+    if (!userId) {
+       toast({
+        variant: "destructive",
+        title: "User ID not available",
+        description: "Please wait a moment and try again.",
+      });
+      return;
+    }
+
     if (geoError) {
       toast({
         variant: "destructive",
@@ -67,6 +77,7 @@ export function SosButton() {
         <Button
           variant="destructive"
           className="h-32 w-32 rounded-full text-lg font-bold shadow-lg animate-pulse hover:animate-none flex-col gap-2"
+          disabled={!userId}
         >
             <Siren className="h-10 w-10"/>
           SOS
@@ -83,7 +94,7 @@ export function SosButton() {
           <AlertDialogCancel disabled={isSending}>Cancel</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleSos}
-            disabled={isSending}
+            disabled={isSending || !userId}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {isSending ? "Sending..." : "Confirm SOS"}

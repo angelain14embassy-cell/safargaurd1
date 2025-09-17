@@ -1,3 +1,4 @@
+
 "use client";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -57,7 +58,7 @@ export function Header() {
             <DropdownMenuItem>Logout</DropdownMenuItem>
             <DropdownMenuSeparator />
             <div className="px-2 py-1.5 text-xs text-muted-foreground">
-              User ID: {userId.slice(0, 8)}...
+              User ID: {userId ? `${userId.slice(0, 8)}...` : '...'}
             </div>
           </DropdownMenuContent>
         </DropdownMenu>
