@@ -28,7 +28,9 @@ export default function ScannerPage() {
   const [showDialog, setShowDialog] = useState(false);
 
   const handleScan = (data: { text: string } | null) => {
-    if (data?.text) {
+    if (result) return; // Already have a result, do nothing.
+
+    if (data && data.text) {
       setResult(data.text);
       setError(null);
       setShowDialog(true);
@@ -37,6 +39,7 @@ export default function ScannerPage() {
 
   const handleError = (err: any) => {
     console.error(err);
+    if (error) return; // Don't set error if one is already shown
     if (err?.name === 'NotAllowedError') {
         setError('Camera access was denied. Please enable it in your browser settings.');
     } else {
@@ -82,7 +85,7 @@ export default function ScannerPage() {
           )}
         </div>
         
-        {error && (
+        {error && !result && (
             <Alert variant="destructive" className="mt-6">
                 <XCircle className="h-4 w-4" />
                 <AlertTitle>Scanning Error</AlertTitle>
