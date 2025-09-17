@@ -26,9 +26,14 @@ export default function SettingsPage() {
     const [isVerified, setIsVerified] = useState(false);
     const { toast } = useToast();
     const [is2faEnabled, setIs2faEnabled] = useState(false);
+    const [emailNotifications, setEmailNotifications] = useState(true);
+    const [pushNotifications, setPushNotifications] = useState(true);
 
     useEffect(() => {
+        // Initialize state on the client to avoid hydration mismatch
         setIs2faEnabled(false);
+        setEmailNotifications(true);
+        setPushNotifications(true);
     }, []);
 
     const handleVerification = () => {
@@ -83,14 +88,14 @@ export default function SettingsPage() {
                             <Label className="text-base">Email Notifications</Label>
                             <p className="text-sm text-muted-foreground">Receive updates about your account and activity.</p>
                         </div>
-                        <Switch defaultChecked/>
+                        <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} />
                     </div>
                     <div className="flex flex-row items-center justify-between rounded-lg border p-4">
                         <div className="space-y-0.5">
                             <Label className="text-base">Push Notifications</Label>
                             <p className="text-sm text-muted-foreground">Get real-time alerts on your mobile device.</p>
                         </div>
-                        <Switch defaultChecked/>
+                        <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} />
                     </div>
                 </CardContent>
             </Card>
