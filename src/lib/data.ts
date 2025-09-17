@@ -118,4 +118,39 @@ export const historicalSites: HistoricalSite[] = [
     location: { latitude: 26.9258, longitude: 75.8237 },
     imageId: 'city-palace',
   },
+  {
+    id: 'qutub-minar',
+    name: 'Qutub Minar, Delhi',
+    description: 'A UNESCO World Heritage Site, this minaret is a towering masterpiece of Indo-Islamic Afghan architecture.',
+    location: { latitude: 28.5245, longitude: 77.1855 },
+    imageId: 'qutub-minar',
+  },
+  {
+    id: 'konark-sun-temple',
+    name: 'Konark Sun Temple, Odisha',
+    description: 'A 13th-century temple dedicated to the sun god Surya, famous for its giant chariot-like structure.',
+    location: { latitude: 19.8876, longitude: 86.0945 },
+    imageId: 'konark-sun-temple',
+  },
+  {
+    id: 'sanchi-stupa',
+    name: 'Sanchi Stupa, Madhya Pradesh',
+    description: 'One of the oldest Buddhist monuments in India, commissioned by the emperor Ashoka in the 3rd century BCE.',
+    location: { latitude: 23.4791, longitude: 77.7398 },
+    imageId: 'sanchi-stupa',
+  },
+  {
+    id: 'nalanda',
+    name: 'Nalanda, Bihar',
+    description: 'The ruins of an ancient Mahavihara, a revered Buddhist monastery which also served as a renowned centre of learning.',
+    location: { latitude: 25.1351, longitude: 85.4446 },
+    imageId: 'nalanda',
+  },
+  {
+    id: 'elephanta-caves',
+    name: 'Elephanta Caves, Maharashtra',
+    description: 'A network of sculpted caves located on an island in Mumbai Harbour, dedicated to the Hindu god Shiva.',
+    location: { latitude: 18.9633, longitude: 72.9317 },
+    imageId: 'elephanta-caves',
+  }
 ];

@@ -66,6 +66,36 @@
       "description": "The City Palace in Jaipur",
       "imageUrl": "https://picsum.photos/seed/citypalace/800/400",
       "imageHint": "royal palace"
+    },
+    {
+      "id": "qutub-minar",
+      "description": "Qutub Minar in Delhi",
+      "imageUrl": "https://picsum.photos/seed/qutubminar/800/400",
+      "imageHint": "tall minaret"
+    },
+    {
+      "id": "konark-sun-temple",
+      "description": "Konark Sun Temple in Odisha",
+      "imageUrl": "https://picsum.photos/seed/konark/800/400",
+      "imageHint": "sun temple"
+    },
+    {
+      "id": "sanchi-stupa",
+      "description": "Sanchi Stupa in Madhya Pradesh",
+      "imageUrl": "https://picsum.photos/seed/sanchi/800/400",
+      "imageHint": "buddhist stupa"
+    },
+    {
+      "id": "nalanda",
+      "description": "Ruins of Nalanda University in Bihar",
+      "imageUrl": "https://picsum.photos/seed/nalanda/800/400",
+      "imageHint": "ancient university"
+    },
+    {
+      "id": "elephanta-caves",
+      "description": "Elephanta Caves near Mumbai",
+      "imageUrl": "https://picsum.photos/seed/elephanta/800/400",
+      "imageHint": "rock cave"
     }
   ]
 }
