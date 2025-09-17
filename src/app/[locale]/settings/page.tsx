@@ -19,15 +19,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -36,9 +27,6 @@ export default function SettingsPage() {
     const [isVerified, setIsVerified] = useState(false);
     const { toast } = useToast();
     const [is2faEnabled, setIs2faEnabled] = useState(false);
-    const [dialogStep, setDialogStep] = useState(1);
-    const [phoneNumber, setPhoneNumber] = useState('');
-    const [otp, setOtp] = useState('');
 
     const handleVerification = () => {
         // This is a mock verification. In a real app, this would call a backend service.
@@ -55,37 +43,6 @@ export default function SettingsPage() {
                 description: "The APAAR ID is incorrect. Please try again.",
             });
         }
-    };
-    
-    const handle2faEnable = () => {
-      // Mock sending OTP and email
-      if(phoneNumber) {
-        setDialogStep(2);
-        toast({
-          title: "OTP Sent & Email Verification Pending",
-          description: `An OTP has been sent to ${phoneNumber}. A verification link has also been sent to your email.`,
-        });
-      }
-    };
-    
-    const handle2faVerify = () => {
-      // Mock OTP verification. In a real app, you'd also check if the email link was clicked.
-      if(otp === '123456') {
-        setIs2faEnabled(true);
-        setDialogStep(1); // Reset dialog
-        setPhoneNumber('');
-        setOtp('');
-        toast({
-          title: "2FA Enabled",
-          description: "Two-Factor Authentication has been successfully enabled.",
-        });
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Invalid OTP",
-          description: "The OTP you entered is incorrect. Please try again.",
-        });
-      }
     };
 
     return (
@@ -150,73 +107,6 @@ export default function SettingsPage() {
                         <Input id="new-password" type="password" />
                     </div>
                     <Button>Change Password</Button>
-                    <Separator/>
-                     <div className="flex flex-row items-center justify-between rounded-lg border p-4">
-                        <div className="space-y-0.5">
-                            <Label className="text-base">Two-Factor Authentication (2FA)</Label>
-                            <p className="text-sm text-muted-foreground">Add an extra layer of security to your account.</p>
-                        </div>
-                        {is2faEnabled ? (
-                          <div className="flex items-center gap-2 text-green-600 font-medium">
-                              <CheckCircle className="w-5 h-5" />
-                              <span>Enabled</span>
-                          </div>
-                        ) : (
-                          <Dialog onOpenChange={(open) => !open && setDialogStep(1)}>
-                            <DialogTrigger asChild>
-                              <Button variant="outline">Enable</Button>
-                            </DialogTrigger>
-                            <DialogContent>
-                              {dialogStep === 1 && (
-                                <>
-                                  <DialogHeader>
-                                    <DialogTitle>Enable Two-Factor Authentication</DialogTitle>
-                                    <DialogDescription>
-                                      Enter your phone number to receive a verification code. An email with a verification link will also be sent to your registered email address.
-                                    </DialogDescription>
-                                  </DialogHeader>
-                                  <div className="py-2">
-                                    <Label htmlFor="phone">Phone Number</Label>
-                                    <Input
-                                      id="phone"
-                                      placeholder="+1 (555) 123-4567"
-                                      value={phoneNumber}
-                                      onChange={(e) => setPhoneNumber(e.target.value)}
-                                    />
-                                  </div>
-                                  <DialogFooter>
-                                    <Button variant="outline" onClick={() => setDialogStep(1)}>Cancel</Button>
-                                    <Button onClick={handle2faEnable}>Send Code</Button>
-                                  </DialogFooter>
-                                </>
-                              )}
-                              {dialogStep === 2 && (
-                                <>
-                                  <DialogHeader>
-                                    <DialogTitle>Enter Verification Code</DialogTitle>
-                                    <DialogDescription>
-                                      Enter the 6-digit code sent to your phone. Remember to also click the verification link sent to your email. For this demo, use '123456' as the OTP.
-                                    </DialogDescription>
-                                  </DialogHeader>
-                                  <div className="py-2">
-                                    <Label htmlFor="otp">One-Time Password (OTP)</Label>
-                                    <Input
-                                      id="otp"
-                                      placeholder="123456"
-                                      value={otp}
-                                      onChange={(e) => setOtp(e.target.value)}
-                                    />
-                                  </div>
-                                  <DialogFooter>
-                                     <Button variant="outline" onClick={() => setDialogStep(1)}>Back</Button>
-                                    <Button onClick={handle2faVerify}>Verify & Enable</Button>
-                                  </DialogFooter>
-                                </>
-                              )}
-                            </DialogContent>
-                          </Dialog>
-                        )}
-                    </div>
                 </CardContent>
             </Card>
 
