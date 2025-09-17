@@ -2,9 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import QrScanner from 'react-qr-scanner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
 import { QrCode, ScanLine, CheckCircle, XCircle } from 'lucide-react';
 import {
   AlertDialog,
@@ -15,6 +13,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import dynamic from 'next/dynamic';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const QrScanner = dynamic(() => import('react-qr-scanner'), {
+  ssr: false,
+  loading: () => <Skeleton className="w-full h-full" />,
+});
+
 
 export default function ScannerPage() {
   const [result, setResult] = useState<string | null>(null);
