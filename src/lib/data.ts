@@ -29,7 +29,7 @@ export type LeaderboardUser = {
 };
 
 export const leaderboard: LeaderboardUser[] = [
-  { id: 'user-1', rank: 1, name: 'Gia', points: 5600, avatar: 'avatar-gia', badge: 'Globetrotter', nationality: 'Indian' },
+  { id: 'user-1', rank: 1, name: 'Rhea', points: 5600, avatar: 'avatar-gia', badge: 'Globetrotter', nationality: 'Indian' },
   { id: 'user-2', rank: 2, name: 'Angela', points: 5450, avatar: 'avatar-1', badge: 'Globetrotter', nationality: 'Indian' },
   { id: 'user-3', rank: 3, name: 'Muskan', points: 5100, avatar: 'avatar-2', badge: 'Adventurer', nationality: 'Indian' },
   { id: 'user-4', rank: 4, name: 'Kanak', points: 4800, avatar: 'avatar-3', badge: 'Explorer', nationality: 'Indian' },

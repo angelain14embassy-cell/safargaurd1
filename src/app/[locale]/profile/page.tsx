@@ -36,9 +36,9 @@ export default function ProfilePage() {
                     <CardContent className="p-6 flex flex-col items-center text-center">
                         <Avatar className="w-24 h-24 mb-4 border-2 border-primary">
                             {avatarImage && <AvatarImage src={avatarImage.imageUrl} alt="User Avatar" />}
-                            <AvatarFallback>G</AvatarFallback>
+                            <AvatarFallback>R</AvatarFallback>
                         </Avatar>
-                        <h3 className="text-xl font-semibold font-headline">Gia</h3>
+                        <h3 className="text-xl font-semibold font-headline">Rhea</h3>
                         <p className="text-sm text-muted-foreground">Level 8 Traveler</p>
                         
                         <div className="w-full mt-4">
