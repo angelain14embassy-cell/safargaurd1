@@ -1,0 +1,15 @@
+{
+  "HomePage": {
+    "title": "Home Dashboard"
+  },
+  "Sidebar": {
+    "home": "Home",
+    "incidents": "Incidents",
+    "explore": "Explore",
+    "profile": "Profile",
+    "leaderboard": "Leaderboard",
+    "documents": "Documents",
+    "scan_qr": "Scan QR",
+    "settings": "Settings"
+  }
+}
