@@ -59,15 +59,7 @@ const prompt = ai.definePrompt({
 
   Based on this data, determine the priority (high, medium, or low) of the incident,
   whether it is a potential false alarm, and a recommendation on whether the alert
-  warrants immediate escalation. Provide a brief explanation of your reasoning.
-
-  Format your response as a JSON object with the following keys:
-  - priority (string): The priority level of the SOS incident (high, medium, or low).
-  - isPotentialFalseAlarm (boolean): Whether the incident is likely a false alarm.
-  - recommendation (string): A recommendation on whether the alert warrants immediate escalation.
-  - reasoning (string): The AI's reasoning behind the priority and false alarm assessment.
-
-  Make sure the returned JSON satisfies the schema descriptions.`,
+  warrants immediate escalation. Provide a brief explanation of your reasoning.`,
 });
 
 const analyzeSOSIncidentDataFlow = ai.defineFlow(

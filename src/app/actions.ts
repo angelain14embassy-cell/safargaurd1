@@ -1,6 +1,7 @@
 'use server';
 
 import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
+import { getLocalNews, GetLocalNewsInput } from '@/ai/flows/get-local-news-flow';
 import { database } from '@/lib/firebase';
 import { ref, push, set, get, query, orderByChild, equalTo, limitToLast } from 'firebase/database';
 import { revalidatePath } from 'next/cache';
@@ -61,4 +62,15 @@ export async function triggerSOS(data: {
     const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
     return { success: false, message: `Failed to send SOS. ${errorMessage}` };
   }
+}
+
+export async function fetchLocalNews(data: { latitude: number; longitude: number; }) {
+    try {
+        const news = await getLocalNews(data);
+        return { success: true, news };
+    } catch (error) {
+        console.error("News Fetching Error:", error);
+        const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+        return { success: false, message: `Failed to fetch news. ${errorMessage}` };
+    }
 }
