@@ -26,7 +26,7 @@ export default function LeaderboardPage() {
                 <h2 className="text-3xl font-bold tracking-tight font-headline">
                     Leaderboard
                 </h2>
-                <p className="text-muted-foreground">See how you rank against other travelers.</p>
+                <p className="text-muted-foreground">See how you rank against other travelers from around the world.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
@@ -46,7 +46,8 @@ export default function LeaderboardPage() {
                                 <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <p className="font-bold text-lg">{user.name}</p>
-                            <p className="text-sm text-muted-foreground">{user.badge}</p>
+                            <p className="text-sm text-muted-foreground">{user.nationality} {user.flag}</p>
+                            <p className="text-sm text-muted-foreground mt-1">{user.badge}</p>
                             <p className="text-xl font-semibold mt-2">{user.points.toLocaleString()} pts</p>
                         </Card>
                     )
@@ -63,6 +64,7 @@ export default function LeaderboardPage() {
                             <TableRow>
                                 <TableHead className="w-[80px]">Rank</TableHead>
                                 <TableHead>User</TableHead>
+                                <TableHead>Nationality</TableHead>
                                 <TableHead>Title</TableHead>
                                 <TableHead className="text-right">Points</TableHead>
                             </TableRow>
@@ -80,6 +82,12 @@ export default function LeaderboardPage() {
                                                 <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                                             </Avatar>
                                             <span className="font-medium">{user.name}</span>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell>
+                                        <div className="flex items-center gap-2">
+                                            <span>{user.flag}</span>
+                                            <span>{user.nationality}</span>
                                         </div>
                                     </TableCell>
                                     <TableCell>{user.badge}</TableCell>
