@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Button } from "@/components/ui/button";
 import { ScanLine } from "lucide-react";
 
@@ -21,12 +24,12 @@ export default function ScannerPage() {
             </div>
 
             <style jsx>{`
-                @keyframes scan {
-                    0% { transform: translateY(-100%); }
-                    100% { transform: translateY(100%); }
+                @keyframes scan-line {
+                    0% { transform: translateY(0%); }
+                    100% { transform: translateY(calc(100% - 2px)); }
                 }
                 .animate-scan-line {
-                    animation: scan 3s ease-in-out infinite alternate;
+                    animation: scan-line 3s ease-in-out infinite;
                 }
             `}</style>
         </div>
