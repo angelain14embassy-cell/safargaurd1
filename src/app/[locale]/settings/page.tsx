@@ -58,18 +58,18 @@ export default function SettingsPage() {
     };
     
     const handle2faEnable = () => {
-      // Mock sending OTP
+      // Mock sending OTP and email
       if(phoneNumber) {
         setDialogStep(2);
         toast({
-          title: "OTP Sent",
+          title: "OTP Sent & Email Verification Pending",
           description: `An OTP has been sent to ${phoneNumber}. A verification link has also been sent to your email.`,
         });
       }
     };
     
     const handle2faVerify = () => {
-      // Mock OTP verification
+      // Mock OTP verification. In a real app, you'd also check if the email link was clicked.
       if(otp === '123456') {
         setIs2faEnabled(true);
         setDialogStep(1); // Reset dialog
@@ -106,7 +106,7 @@ export default function SettingsPage() {
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="email">Email</Label>
-                        <Input id="email" type="email" defaultValue="jane.doe@example.com" />
+                        <Input id="email" type="email" defaultValue="jane.doe@example.com" disabled />
                     </div>
                     <Button>Update Account</Button>
                 </CardContent>
@@ -172,7 +172,7 @@ export default function SettingsPage() {
                                   <DialogHeader>
                                     <DialogTitle>Enable Two-Factor Authentication</DialogTitle>
                                     <DialogDescription>
-                                      Enter your phone number to receive a verification code. An email with a verification link will also be sent.
+                                      Enter your phone number to receive a verification code. An email with a verification link will also be sent to your registered email address.
                                     </DialogDescription>
                                   </DialogHeader>
                                   <div className="py-2">
@@ -195,7 +195,7 @@ export default function SettingsPage() {
                                   <DialogHeader>
                                     <DialogTitle>Enter Verification Code</DialogTitle>
                                     <DialogDescription>
-                                      Enter the 6-digit code sent to your phone. Remember to also check your email. Use '123456' for this demo.
+                                      Enter the 6-digit code sent to your phone. Remember to also click the verification link sent to your email. For this demo, use '123456' as the OTP.
                                     </DialogDescription>
                                   </DialogHeader>
                                   <div className="py-2">
