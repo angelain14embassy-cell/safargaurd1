@@ -9,16 +9,31 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuPortal,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUserId } from "@/lib/hooks";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Bell } from "lucide-react";
+import { Bell, Languages, Check } from "lucide-react";
+import { useState } from "react";
+
+const supportedLanguages = [
+    { code: 'en', name: 'English' },
+    { code: 'hi', name: 'Hindi' },
+    { code: 'ta', name: 'Tamil' },
+    { code: 'fr', name: 'French' },
+    { code: 'es', name: 'Spanish' },
+    { code: 'de', name: 'German' },
+];
 
 export function Header() {
   const userId = useUserId();
   const avatarImage = PlaceHolderImages.find((p) => p.id === "avatar-1");
+  const [selectedLanguage, setSelectedLanguage] = useState('en');
 
   return (
     <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 lg:h-[60px] lg:px-6">
@@ -29,6 +44,27 @@ export function Header() {
       </div>
 
       <div className="flex items-center gap-4">
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full">
+                    <Languages className="h-5 w-5" />
+                    <span className="sr-only">Select language</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Select Language</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {supportedLanguages.map(lang => (
+                    <DropdownMenuItem key={lang.code} onSelect={() => setSelectedLanguage(lang.code)}>
+                        <div className="flex items-center justify-between w-full">
+                            <span>{lang.name}</span>
+                            {selectedLanguage === lang.code && <Check className="h-4 w-4" />}
+                        </div>
+                    </DropdownMenuItem>
+                ))}
+            </DropdownMenuContent>
+        </DropdownMenu>
+
         <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
             <span className="sr-only">Toggle notifications</span>
@@ -58,7 +94,7 @@ export function Header() {
             <DropdownMenuItem>Logout</DropdownMenuItem>
             <DropdownMenuSeparator />
             <div className="px-2 py-1.5 text-xs text-muted-foreground">
-              User ID: {userId ? `${userId.slice(0, 8)}...` : '...'}
+              User ID: {userId ? `${userId.slice(0, 8)}...` : <span className="animate-pulse">...</span>}
             </div>
           </DropdownMenuContent>
         </DropdownMenu>
