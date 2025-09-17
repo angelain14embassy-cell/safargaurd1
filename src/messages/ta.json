@@ -1,15 +1,15 @@
 {
   "HomePage": {
-    "title": "Home Dashboard"
+    "title": "முகப்பு டாஷ்போர்டு"
   },
   "Sidebar": {
-    "home": "Home",
-    "incidents": "Incidents",
-    "explore": "Explore",
-    "profile": "Profile",
-    "leaderboard": "Leaderboard",
-    "documents": "Documents",
-    "scan_qr": "Scan QR",
-    "settings": "Settings"
+    "home": "முகப்பு",
+    "incidents": "சம்பவங்கள்",
+    "explore": "ஆராயுங்கள்",
+    "profile": "சுயவிவரம்",
+    "leaderboard": "முன்னிலை",
+    "documents": "ஆவணங்கள்",
+    "scan_qr": "QR குறியீட்டை வருடுக",
+    "settings": "அமைப்புகள்"
   }
 }

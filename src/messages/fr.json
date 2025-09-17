@@ -1,15 +1,15 @@
 {
   "HomePage": {
-    "title": "Home Dashboard"
+    "title": "Tableau de bord d'accueil"
   },
   "Sidebar": {
-    "home": "Home",
+    "home": "Accueil",
     "incidents": "Incidents",
-    "explore": "Explore",
-    "profile": "Profile",
-    "leaderboard": "Leaderboard",
+    "explore": "Explorer",
+    "profile": "Profil",
+    "leaderboard": "Classement",
     "documents": "Documents",
-    "scan_qr": "Scan QR",
-    "settings": "Settings"
+    "scan_qr": "Scanner QR",
+    "settings": "Paramètres"
   }
 }
