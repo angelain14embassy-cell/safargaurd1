@@ -7,7 +7,7 @@ import { Flame, MapPin, Shield, Trophy, Users } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { challenges, leaderboard, userBadges, historicalSites } from "@/lib/data";
-import Link from "next/link";
+import { Link } from 'next-intl';
 import { HistoricalSiteMap } from "@/components/home/HistoricalSiteMap";
 import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
 import { useTranslations } from "next-intl";

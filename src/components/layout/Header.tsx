@@ -15,9 +15,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUserId } from "@/lib/hooks";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Bell, Languages, Check } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, Link } from "@/navigation";
 import { useLocale } from "next-intl";
-import Link from "next/link";
 
 const supportedLanguages = [
     { code: 'en', name: 'English' },
@@ -36,10 +35,7 @@ export function Header() {
   const locale = useLocale();
 
   const handleLanguageChange = (newLocale: string) => {
-    // This will replace the current locale in the URL
-    // with the new one, keeping the rest of the path.
-    const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
-    router.replace(newPath);
+    router.replace(pathname, {locale: newLocale});
   };
 
 

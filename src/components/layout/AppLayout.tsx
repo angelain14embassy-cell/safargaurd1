@@ -23,8 +23,7 @@ import {
   Search,
   Grid3x3,
 } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/navigation";
 import { Header } from "./Header";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
@@ -62,7 +61,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <SidebarMenuButton
                   as={Link}
                   href={item.href}
-                  isActive={pathname.endsWith(item.href)}
+                  isActive={pathname === item.href}
                   tooltip={{ children: t(item.label as any) }}
                 >
                   <item.icon />
