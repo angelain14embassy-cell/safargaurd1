@@ -4,7 +4,7 @@
 import { useState, useEffect } from "react";
 
 // In a real app, this would be a more robust UUID.
-const generateId = () => `user_${new Date().getTime()}_${Math.random().toString(36).substring(2, 9)}`;
+const generateId = () => crypto.randomUUID();
 
 export function useUserId() {
   const [userId, setUserId] = useState<string | null>(null);
