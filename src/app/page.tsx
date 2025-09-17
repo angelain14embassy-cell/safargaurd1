@@ -8,6 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { challenges, leaderboard, userBadges, historicalSites } from "@/lib/data";
 import Link from "next/link";
 import { HistoricalSiteMap } from "@/components/home/HistoricalSiteMap";
+import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
 
 export default function Home() {
 
@@ -88,33 +89,9 @@ export default function Home() {
         </Card>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-3">
-          <CardHeader>
-            <CardTitle className="font-headline">Challenges</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {challenges.map((challenge, index) => (
-                <div key={index} className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="p-2 bg-secondary rounded-md">
-                      <MapPin className="w-5 h-5 text-secondary-foreground"/>
-                    </div>
-                    <div>
-                      <p className="font-semibold">{challenge.name}</p>
-                      <p className="text-sm text-muted-foreground">{challenge.points} Points</p>
-                    </div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    View
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="lg:col-span-4">
+      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-2">
+        <TouristHotspotsChart />
+        <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="font-headline">Leaderboard</CardTitle>
           </CardHeader>
