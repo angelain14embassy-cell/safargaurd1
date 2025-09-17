@@ -26,8 +26,8 @@ export default function SettingsPage() {
     const [isVerified, setIsVerified] = useState(false);
     const { toast } = useToast();
     const [is2faEnabled, setIs2faEnabled] = useState(false);
-    const [emailNotifications, setEmailNotifications] = useState(true);
-    const [pushNotifications, setPushNotifications] = useState(true);
+    const [emailNotifications, setEmailNotifications] = useState(false);
+    const [pushNotifications, setPushNotifications] = useState(false);
 
     useEffect(() => {
         // Initialize state on the client to avoid hydration mismatch
