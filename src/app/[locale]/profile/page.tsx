@@ -28,9 +28,9 @@ export default function ProfilePage() {
                         </Avatar>
                         <h3 className="text-xl font-semibold font-headline">gigi</h3>
                         <p className="text-sm text-muted-foreground">Level 5 Traveler</p>
-                        <p className="text-xs text-muted-foreground mt-2 break-all">
+                        <div className="text-xs text-muted-foreground mt-2 break-all">
                             ID: {userId ? userId : <Skeleton className="h-4 w-32 inline-block" />}
-                        </p>
+                        </div>
                         <div className="mt-4 flex gap-2">
                             <Badge>Points: 1,250</Badge>
                             <Badge variant="secondary">Rank: #12</Badge>
