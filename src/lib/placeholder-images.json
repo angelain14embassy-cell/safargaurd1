@@ -8,6 +8,12 @@
       "imageHint": "city map"
     },
     {
+      "id": "avatar-gia",
+      "description": "User avatar for Gia, a student traveler",
+      "imageUrl": "https://picsum.photos/seed/gia/100/100",
+      "imageHint": "student traveler"
+    },
+    {
       "id": "avatar-1",
       "description": "User avatar for Angela",
       "imageUrl": "https://picsum.photos/seed/avatar1/100/100",

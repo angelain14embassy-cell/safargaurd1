@@ -33,7 +33,7 @@ export default function LeaderboardPage() {
                             {leaderboard.map(user => {
                                 const avatar = PlaceHolderImages.find(p => p.id === user.avatar);
                                 return (
-                                <TableRow key={user.id} className={cn(user.name === 'You' && 'bg-secondary')}>
+                                <TableRow key={user.id} className={cn(user.name === 'Gia' && 'bg-secondary')}>
                                     <TableCell className="font-bold text-lg">
                                         <div className="flex items-center gap-2">
                                             {user.rank <= 3 && <Trophy className={cn("w-5 h-5", {

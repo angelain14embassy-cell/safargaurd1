@@ -12,6 +12,8 @@ export const badges: Badge[] = [
   { id: 'city-hopper', name: 'City Hopper', description: 'Visited 3 different cities.', icon: '🏙️' },
   { id: 'night-owl', name: 'Night Owl', description: 'Checked in after midnight.', icon: '🦉' },
   { id: 'early-bird', name: 'Early Bird', description: 'Checked in before 6 AM.', icon: '🐦' },
+  { id: 'history-buff', name: 'History Buff', description: 'Visited a historical site.', icon: '🏺' },
+  { id: 'wanderer', name: 'Wanderer', description: 'Traveled over 1000km.', icon: '✈️' },
 ];
 
 export const userBadges = badges.slice(0, 3);
@@ -27,13 +29,13 @@ export type LeaderboardUser = {
 };
 
 export const leaderboard: LeaderboardUser[] = [
-  { id: 'user-1', rank: 1, name: 'You', points: 2600, avatar: 'user', badge: 'Globetrotter', nationality: 'Indian' },
-  { id: 'user-2', rank: 2, name: 'Angela', points: 2500, avatar: 'avatar-1', badge: 'Globetrotter', nationality: 'Indian' },
-  { id: 'user-3', rank: 3, name: 'Muskan', points: 2250, avatar: 'avatar-2', badge: 'Adventurer', nationality: 'Indian' },
-  { id: 'user-4', rank: 4, name: 'Kanak', points: 2100, avatar: 'avatar-3', badge: 'Explorer', nationality: 'Indian' },
-  { id: 'user-5', rank: 5, name: 'Diya', points: 2050, avatar: 'avatar-4', badge: 'Explorer', nationality: 'Indian' },
-  { id: 'user-6', rank: 6, name: 'Archana', points: 1900, avatar: 'avatar-5', badge: 'Traveler', nationality: 'Indian' },
-  { id: 'user-7', rank: 7, name: 'Dharya', points: 1800, avatar: 'avatar-6', badge: 'Traveler', nationality: 'Indian' },
+  { id: 'user-1', rank: 1, name: 'Gia', points: 5600, avatar: 'avatar-gia', badge: 'Globetrotter', nationality: 'Indian' },
+  { id: 'user-2', rank: 2, name: 'Angela', points: 5450, avatar: 'avatar-1', badge: 'Globetrotter', nationality: 'Indian' },
+  { id: 'user-3', rank: 3, name: 'Muskan', points: 5100, avatar: 'avatar-2', badge: 'Adventurer', nationality: 'Indian' },
+  { id: 'user-4', rank: 4, name: 'Kanak', points: 4800, avatar: 'avatar-3', badge: 'Explorer', nationality: 'Indian' },
+  { id: 'user-5', rank: 5, name: 'Diya', points: 4500, avatar: 'avatar-4', badge: 'Explorer', nationality: 'Indian' },
+  { id: 'user-6', rank: 6, name: 'Archana', points: 4200, avatar: 'avatar-5', badge: 'Traveler', nationality: 'Indian' },
+  { id: 'user-7', rank: 7, name: 'Dharya', points: 3900, avatar: 'avatar-6', badge: 'Traveler', nationality: 'Indian' },
 ];
 
 export type Challenge = {
@@ -42,9 +44,9 @@ export type Challenge = {
 };
 
 export const challenges: Challenge[] = [
-  { name: 'Visit a historical landmark', points: 150 },
-  { name: 'Try a local delicacy', points: 100 },
-  { name: 'Check in at 3 locations in a day', points: 200 },
+  { name: 'Visit a historical landmark', points: 500 },
+  { name: 'Try a local delicacy', points: 300 },
+  { name: 'Check in at 3 locations in a day', points: 1000 },
 ];
 
 export type Document = {
