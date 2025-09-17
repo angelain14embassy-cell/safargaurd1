@@ -1,3 +1,4 @@
+
 {
   "HomePage": {
     "title": "Home Dashboard",
@@ -20,6 +21,7 @@
     "leaderboard": "Leaderboard",
     "documents": "Documents",
     "scan_qr": "Scan QR",
+    "id_generator": "ID Generator",
     "settings": "Settings"
   }
 }
