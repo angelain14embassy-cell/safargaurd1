@@ -27,8 +27,8 @@ export default function ScannerPage() {
   const [error, setError] = useState<string | null>(null);
   const [showDialog, setShowDialog] = useState(false);
 
-  const handleScan = (data: any) => {
-    if (data) {
+  const handleScan = (data: { text: string } | null) => {
+    if (data && data.text) {
       setResult(data.text);
       setError(null);
       setShowDialog(true);
