@@ -27,20 +27,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Header } from "./Header";
 import { Button } from "../ui/button";
+import { useTranslations } from "next-intl";
 
 const menuItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/dashboard", label: "Incidents", icon: ShieldAlert },
-  { href: "/explore", label: "Explore", icon: Search },
-  { href: "/profile", label: "Profile", icon: User },
-  { href: "/leaderboard", label: "Leaderboard", icon: Users },
-  { href: "/documents", label: "Documents", icon: FileScan },
-  { href: "/scanner", label: "Scan QR", icon: QrCode },
-  { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/", label: "home", icon: Home },
+  { href: "/dashboard", label: "incidents", icon: ShieldAlert },
+  { href: "/explore", label: "explore", icon: Search },
+  { href: "/profile", label: "profile", icon: User },
+  { href: "/leaderboard", label: "leaderboard", icon: Users },
+  { href: "/documents", label: "documents", icon: FileScan },
+  { href: "/scanner", label: "scan_qr", icon: QrCode },
+  { href: "/settings", label: "settings", icon: Settings },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const t = useTranslations("Sidebar");
 
   return (
     <SidebarProvider>
@@ -60,11 +62,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <SidebarMenuButton
                   as={Link}
                   href={item.href}
-                  isActive={pathname.startsWith(item.href) && (item.href !== '/' || pathname === '/')}
-                  tooltip={{ children: item.label }}
+                  isActive={pathname.endsWith(item.href)}
+                  tooltip={{ children: t(item.label as any) }}
                 >
                   <item.icon />
-                  <span>{item.label}</span>
+                  <span>{t(item.label as any)}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}

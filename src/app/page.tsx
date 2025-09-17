@@ -1,3 +1,4 @@
+'use client';
 import { SosButton } from "@/components/home/SosButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,14 +10,16 @@ import { challenges, leaderboard, userBadges, historicalSites } from "@/lib/data
 import Link from "next/link";
 import { HistoricalSiteMap } from "@/components/home/HistoricalSiteMap";
 import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
+import { useTranslations } from "next-intl";
 
 export default function Home() {
+  const t = useTranslations('HomePage');
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
         <h2 className="text-3xl font-bold tracking-tight font-headline">
-          Home Dashboard
+          {t('title')}
         </h2>
       </div>
 

@@ -1,0 +1,15 @@
+{
+  "HomePage": {
+    "title": "होम डैशबोर्ड"
+  },
+  "Sidebar": {
+    "home": "होम",
+    "incidents": "घटनाएं",
+    "explore": "अन्वेषण",
+    "profile": "प्रोफ़ाइल",
+    "leaderboard": "लीडरबोर्ड",
+    "documents": "दस्तावेज़",
+    "scan_qr": "क्यूआर स्कैन करें",
+    "settings": "सेटिंग्स"
+  }
+}

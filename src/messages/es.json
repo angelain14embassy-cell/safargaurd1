@@ -1,0 +1,15 @@
+{
+  "HomePage": {
+    "title": "Panel de Inicio"
+  },
+  "Sidebar": {
+    "home": "Inicio",
+    "incidents": "Incidentes",
+    "explore": "Explorar",
+    "profile": "Perfil",
+    "leaderboard": "Clasificación",
+    "documents": "Documentos",
+    "scan_qr": "Escanear QR",
+    "settings": "Ajustes"
+  }
+}

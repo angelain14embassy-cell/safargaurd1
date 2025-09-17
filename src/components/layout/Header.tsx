@@ -9,31 +9,38 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuPortal,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUserId } from "@/lib/hooks";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Bell, Languages, Check } from "lucide-react";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 
 const supportedLanguages = [
     { code: 'en', name: 'English' },
     { code: 'hi', name: 'Hindi' },
     { code: 'ta', name: 'Tamil' },
     { code: 'fr', name: 'French' },
-    { code: 'es', name: 'Spanish' },
+    { code: 'es', 'name': 'Spanish' },
     { code: 'de', name: 'German' },
 ];
 
 export function Header() {
   const userId = useUserId();
   const avatarImage = PlaceHolderImages.find((p) => p.id === "avatar-1");
-  const [selectedLanguage, setSelectedLanguage] = useState('en');
+  const router = useRouter();
+  const pathname = usePathname();
+  const locale = useLocale();
+
+  const handleLanguageChange = (newLocale: string) => {
+    // This will replace the current locale in the URL
+    // with the new one, keeping the rest of the path.
+    const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
+    router.replace(newPath);
+  };
+
 
   return (
     <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 lg:h-[60px] lg:px-6">
@@ -55,10 +62,10 @@ export function Header() {
                 <DropdownMenuLabel>Select Language</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {supportedLanguages.map(lang => (
-                    <DropdownMenuItem key={lang.code} onSelect={() => setSelectedLanguage(lang.code)}>
+                    <DropdownMenuItem key={lang.code} onSelect={() => handleLanguageChange(lang.code)}>
                         <div className="flex items-center justify-between w-full">
                             <span>{lang.name}</span>
-                            {selectedLanguage === lang.code && <Check className="h-4 w-4" />}
+                            {locale === lang.code && <Check className="h-4 w-4" />}
                         </div>
                     </DropdownMenuItem>
                 ))}
