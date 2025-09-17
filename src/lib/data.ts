@@ -55,3 +55,45 @@ export const documents: Document[] = [
     { id: 'doc-2', name: 'US Visa', type: 'Visa', dateAdded: '2023-10-18', status: 'Verified' },
     { id: 'doc-3', name: 'Flight to SFO', type: 'Ticket', dateAdded: '2023-11-01', status: 'Pending' },
 ];
+
+export type HistoricalSite = {
+  id: string;
+  name: string;
+  description: string;
+  location: {
+    latitude: number;
+    longitude: number;
+  };
+  imageId: string;
+};
+
+export const historicalSites: HistoricalSite[] = [
+  {
+    id: 'hampi',
+    name: 'Hampi, Karnataka',
+    description: 'An ancient village, home to the ruins of the Vijayanagara Empire.',
+    location: { latitude: 15.3350, longitude: 76.4600 },
+    imageId: 'hampi',
+  },
+  {
+    id: 'mahabalipuram',
+    name: 'Mahabalipuram, Tamil Nadu',
+    description: 'Famous for its intricately carved temples and rock-cut caves.',
+    location: { latitude: 12.6271, longitude: 80.1932 },
+    imageId: 'mahabalipuram',
+  },
+  {
+    id: 'meenakshi-temple',
+    name: 'Meenakshi Temple, Madurai',
+    description: 'A historic Hindu temple with stunning architecture.',
+    location: { latitude: 9.9195, longitude: 78.1196 },
+    imageId: 'meenakshi-temple',
+  },
+  {
+    id: 'mysore-palace',
+    name: 'Mysore Palace, Karnataka',
+    description: 'The historical palace and the royal residence at Mysore.',
+    location: { latitude: 12.3052, longitude: 76.6552 },
+    imageId: 'mysore-palace',
+  },
+];

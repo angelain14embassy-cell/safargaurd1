@@ -24,6 +24,30 @@
       "description": "User avatar for Alex Ray",
       "imageUrl": "https://picsum.photos/seed/avatar3/100/100",
       "imageHint": "person portrait"
+    },
+    {
+      "id": "hampi",
+      "description": "The ancient ruins of Hampi",
+      "imageUrl": "https://picsum.photos/seed/hampi/800/400",
+      "imageHint": "ancient ruins"
+    },
+    {
+      "id": "mahabalipuram",
+      "description": "Shore Temple at Mahabalipuram",
+      "imageUrl": "https://picsum.photos/seed/mahabalipuram/800/400",
+      "imageHint": "shore temple"
+    },
+    {
+      "id": "meenakshi-temple",
+      "description": "Meenakshi Amman Temple in Madurai",
+      "imageUrl": "https://picsum.photos/seed/meenakshi/800/400",
+      "imageHint": "hindu temple"
+    },
+    {
+      "id": "mysore-palace",
+      "description": "The Mysore Palace lit up at night",
+      "imageUrl": "https://picsum.photos/seed/mysore/800/400",
+      "imageHint": "royal palace"
     }
   ]
 }

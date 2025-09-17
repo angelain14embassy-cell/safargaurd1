@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Flame, MapPin, Shield, Trophy, Users } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { challenges, leaderboard, userBadges } from "@/lib/data";
+import { challenges, leaderboard, userBadges, historicalSites } from "@/lib/data";
+import Link from "next/link";
+import { HistoricalSiteMap } from "@/components/home/HistoricalSiteMap";
 
 export default function Home() {
-  const mapImage = PlaceHolderImages.find(p => p.id === 'map-home');
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -68,19 +69,10 @@ export default function Home() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="lg:col-span-4">
           <CardHeader>
-            <CardTitle className="font-headline">Nearby Check-ins</CardTitle>
+            <CardTitle className="font-headline">Nearby Historical Sites</CardTitle>
           </CardHeader>
           <CardContent className="pl-2">
-            {mapImage && (
-              <Image
-                src={mapImage.imageUrl}
-                alt={mapImage.description}
-                data-ai-hint={mapImage.imageHint}
-                width={800}
-                height={400}
-                className="rounded-md"
-              />
-            )}
+            <HistoricalSiteMap />
           </CardContent>
         </Card>
         <Card className="lg:col-span-3 flex flex-col">
