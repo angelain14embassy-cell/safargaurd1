@@ -1,0 +1,64 @@
+'use server';
+
+import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
+import { database } from '@/lib/firebase';
+import { ref, push, set, get, query, orderByChild, equalTo, limitToLast } from 'firebase/database';
+import { revalidatePath } from 'next/cache';
+
+export async function triggerSOS(data: {
+  userId: string;
+  latitude: number;
+  longitude: number;
+}) {
+  try {
+    const { userId, latitude, longitude } = data;
+    if (!userId || latitude === null || longitude === null) {
+      throw new Error("User ID and location are required.");
+    }
+    
+    // Get user history (simplified for now)
+    const incidentsRef = ref(database, 'incidents');
+    const userHistoryQuery = query(
+      incidentsRef,
+      orderByChild('userId'),
+      equalTo(userId),
+      limitToLast(5)
+    );
+    const snapshot = await get(userHistoryQuery);
+    let userHistory = "No past incidents.";
+    if (snapshot.exists()) {
+        const incidents = snapshot.val();
+        const historySummary = Object.values(incidents).map((incident: any) => 
+            `Incident at ${new Date(incident.timestamp).toLocaleString()} - Priority: ${incident.priority || 'N/A'}`
+        ).join('\n');
+        userHistory = `Recent incidents:\n${historySummary}`;
+    }
+
+    const incidentData: AnalyzeSOSIncidentDataInput = {
+      userId,
+      latitude,
+      longitude,
+      timestamp: new Date().toISOString(),
+      userHistory,
+    };
+    
+    // Call AI to analyze data
+    const analysis = await analyzeSOSIncidentData(incidentData);
+
+    // Save to Firebase Realtime Database
+    const newIncidentRef = push(incidentsRef);
+    await set(newIncidentRef, {
+      ...incidentData,
+      ...analysis,
+    });
+
+    revalidatePath('/dashboard');
+
+    return { success: true, message: "SOS signal sent and analyzed.", incidentId: newIncidentRef.key };
+
+  } catch (error) {
+    console.error("SOS Error:", error);
+    const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+    return { success: false, message: `Failed to send SOS. ${errorMessage}` };
+  }
+}
