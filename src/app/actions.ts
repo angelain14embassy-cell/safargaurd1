@@ -2,6 +2,7 @@
 
 import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
 import { getLocalNews, GetLocalNewsInput } from '@/ai/flows/get-local-news-flow';
+import { getPlaceHistory, GetPlaceHistoryInput } from '@/ai/flows/get-place-history-flow';
 import { database } from '@/lib/firebase';
 import { ref, push, set, get, query, orderByChild, equalTo, limitToLast } from 'firebase/database';
 import { revalidatePath } from 'next/cache';
@@ -72,5 +73,16 @@ export async function fetchLocalNews(data: { latitude: number; longitude: number
         console.error("News Fetching Error:", error);
         const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
         return { success: false, message: `Failed to fetch news. ${errorMessage}` };
+    }
+}
+
+export async function fetchPlaceHistory(data: GetPlaceHistoryInput) {
+    try {
+        const history = await getPlaceHistory(data);
+        return { success: true, history };
+    } catch (error) {
+        console.error("History Fetching Error:", error);
+        const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+        return { success: false, message: `Failed to fetch history. ${errorMessage}` };
     }
 }
