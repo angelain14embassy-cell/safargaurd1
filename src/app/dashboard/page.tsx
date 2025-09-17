@@ -1,5 +1,20 @@
-import { IncidentList } from "@/components/dashboard/IncidentList";
-import { ShieldAlert } from "lucide-react";
+import dynamic from 'next/dynamic';
+import { Skeleton } from "@/components/ui/skeleton";
+import { Card, CardContent } from "@/components/ui/card";
+
+const IncidentList = dynamic(() => import('@/components/dashboard/IncidentList').then(mod => mod.IncidentList), {
+  ssr: false,
+  loading: () => (
+    <Card>
+      <CardContent className="p-6">
+        <div className="space-y-4">
+          {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}
+        </div>
+      </CardContent>
+    </Card>
+  )
+});
+
 
 export default function DashboardPage() {
   return (
