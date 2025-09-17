@@ -13,7 +13,6 @@ import Image from 'next/image';
 import { Link } from '@/navigation';
 import { useGeolocation } from '@/lib/hooks';
 import { haversineDistance } from '@/lib/utils';
-import { useMemo } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { MapPin } from 'lucide-react';
@@ -21,18 +20,19 @@ import { MapPin } from 'lucide-react';
 export default function ExplorePage() {
   const { latitude, longitude, error, loading } = useGeolocation();
 
-  const sortedSites = useMemo(() => {
-    if (!latitude || !longitude) return [];
-    return historicalSites
-      .map((site) => ({
-        ...site,
-        distance: haversineDistance(
-          { latitude, longitude },
-          site.location
-        ),
-      }))
-      .sort((a, b) => a.distance - b.distance);
-  }, [latitude, longitude]);
+  // Removed useMemo to ensure sorting happens on every render after location is available.
+  const sortedSites =
+    !loading && latitude && longitude
+      ? historicalSites
+          .map((site) => ({
+            ...site,
+            distance: haversineDistance(
+              { latitude, longitude },
+              site.location
+            ),
+          }))
+          .sort((a, b) => a.distance - b.distance)
+      : [];
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
