@@ -23,16 +23,17 @@ export type LeaderboardUser = {
   points: number;
   avatar: string;
   badge: string;
+  nationality: string;
 };
 
 export const leaderboard: LeaderboardUser[] = [
-  { id: 'user-2', rank: 1, name: 'Angela', points: 2500, avatar: 'avatar-1', badge: 'Globetrotter' },
-  { id: 'user-3', rank: 2, name: 'Muskan', points: 2250, avatar: 'avatar-2', badge: 'Adventurer' },
-  { id: 'user-4', rank: 3, name: 'Kanak', points: 2100, avatar: 'avatar-3', badge: 'Explorer' },
-  { id: 'user-5', rank: 4, name: 'Diya', points: 2050, avatar: 'avatar-4', badge: 'Explorer' },
-  { id: 'user-6', rank: 5, name: 'Archana', points: 1900, avatar: 'avatar-5', badge: 'Traveler' },
-  { id: 'user-7', rank: 6, name: 'Dharya', points: 1800, avatar: 'avatar-6', badge: 'Traveler' },
-  { id: 'user-1', rank: 12, name: 'You', points: 1250, avatar: 'user', badge: 'Traveler' },
+  { id: 'user-1', rank: 1, name: 'You', points: 2600, avatar: 'user', badge: 'Globetrotter', nationality: 'Indian' },
+  { id: 'user-2', rank: 2, name: 'Angela', points: 2500, avatar: 'avatar-1', badge: 'Globetrotter', nationality: 'Indian' },
+  { id: 'user-3', rank: 3, name: 'Muskan', points: 2250, avatar: 'avatar-2', badge: 'Adventurer', nationality: 'Indian' },
+  { id: 'user-4', rank: 4, name: 'Kanak', points: 2100, avatar: 'avatar-3', badge: 'Explorer', nationality: 'Indian' },
+  { id: 'user-5', rank: 5, name: 'Diya', points: 2050, avatar: 'avatar-4', badge: 'Explorer', nationality: 'Indian' },
+  { id: 'user-6', rank: 6, name: 'Archana', points: 1900, avatar: 'avatar-5', badge: 'Traveler', nationality: 'Indian' },
+  { id: 'user-7', rank: 7, name: 'Dharya', points: 1800, avatar: 'avatar-6', badge: 'Traveler', nationality: 'Indian' },
 ];
 
 export type Challenge = {

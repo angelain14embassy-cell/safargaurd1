@@ -25,6 +25,7 @@ export default function LeaderboardPage() {
                                 <TableHead className="w-[80px]">Rank</TableHead>
                                 <TableHead>User</TableHead>
                                 <TableHead>Title</TableHead>
+                                <TableHead>Nationality</TableHead>
                                 <TableHead className="text-right">Points</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -53,6 +54,7 @@ export default function LeaderboardPage() {
                                         </div>
                                     </TableCell>
                                     <TableCell>{user.badge}</TableCell>
+                                    <TableCell>{user.nationality}</TableCell>
                                     <TableCell className="text-right font-semibold">{user.points.toLocaleString()}</TableCell>
                                 </TableRow>
                             )})}
