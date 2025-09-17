@@ -96,4 +96,25 @@ export const historicalSites: HistoricalSite[] = [
     location: { latitude: 12.3052, longitude: 76.6552 },
     imageId: 'mysore-palace',
   },
+  {
+    id: 'amer-fort',
+    name: 'Amer Fort, Jaipur',
+    description: 'Known for its artistic Hindu style elements, with large ramparts and series of gates and cobbled paths.',
+    location: { latitude: 26.9855, longitude: 75.8513 },
+    imageId: 'amer-fort',
+  },
+  {
+    id: 'hawa-mahal',
+    name: 'Hawa Mahal, Jaipur',
+    description: 'A palace of winds, it is constructed of red and pink sandstone.',
+    location: { latitude: 26.9239, longitude: 75.8267 },
+    imageId: 'hawa-mahal',
+  },
+  {
+    id: 'city-palace',
+    name: 'City Palace, Jaipur',
+    description: 'A palace complex which includes the Chandra Mahal and Mubarak Mahal palaces and other buildings.',
+    location: { latitude: 26.9258, longitude: 75.8237 },
+    imageId: 'city-palace',
+  },
 ];

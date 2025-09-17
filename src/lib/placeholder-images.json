@@ -48,6 +48,24 @@
       "description": "The Mysore Palace lit up at night",
       "imageUrl": "https://picsum.photos/seed/mysore/800/400",
       "imageHint": "royal palace"
+    },
+    {
+      "id": "amer-fort",
+      "description": "The Amer Fort in Jaipur",
+      "imageUrl": "https://picsum.photos/seed/amerfort/800/400",
+      "imageHint": "ancient fort"
+    },
+    {
+      "id": "hawa-mahal",
+      "description": "The Hawa Mahal in Jaipur",
+      "imageUrl": "https://picsum.photos/seed/hawamahal/800/400",
+      "imageHint": "pink palace"
+    },
+    {
+      "id": "city-palace",
+      "description": "The City Palace in Jaipur",
+      "imageUrl": "https://picsum.photos/seed/citypalace/800/400",
+      "imageHint": "royal palace"
     }
   ]
 }

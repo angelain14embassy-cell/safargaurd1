@@ -20,6 +20,7 @@ import {
   Settings,
   QrCode,
   Users,
+  Search,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,6 +30,7 @@ import { Button } from "../ui/button";
 const menuItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/dashboard", label: "Incidents", icon: ShieldAlert },
+  { href: "/explore", label: "Explore", icon: Search },
   { href: "/profile", label: "Profile", icon: User },
   { href: "/leaderboard", label: "Leaderboard", icon: Users },
   { href: "/documents", label: "Documents", icon: FileScan },
@@ -57,7 +59,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <SidebarMenuButton
                   as={Link}
                   href={item.href}
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href) && (item.href !== '/' || pathname === '/')}
                   tooltip={{ children: item.label }}
                 >
                   <item.icon />
