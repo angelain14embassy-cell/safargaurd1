@@ -1,3 +1,4 @@
+
 export type Badge = {
   id: string;
   name: string;
@@ -25,7 +26,7 @@ export type LeaderboardUser = {
 };
 
 export const leaderboard: LeaderboardUser[] = [
-  { id: 'user-2', rank: 1, name: 'Jane Doe', points: 2500, avatar: 'avatar-1', badge: 'Globetrotter' },
+  { id: 'user-2', rank: 1, name: 'gigi', points: 2500, avatar: 'avatar-1', badge: 'Globetrotter' },
   { id: 'user-3', rank: 2, name: 'John Smith', points: 2250, avatar: 'avatar-2', badge: 'Adventurer' },
   { id: 'user-4', rank: 3, name: 'Alex Ray', points: 2100, avatar: 'avatar-3', badge: 'Explorer' },
   { id: 'user-1', rank: 12, name: 'You', points: 1250, avatar: 'user', badge: 'Traveler' },

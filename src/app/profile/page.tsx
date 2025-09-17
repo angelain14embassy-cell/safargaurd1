@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -22,9 +23,9 @@ export default function ProfilePage() {
                     <CardContent className="p-6 flex flex-col items-center text-center">
                         <Avatar className="w-24 h-24 mb-4">
                             {avatarImage && <AvatarImage src={avatarImage.imageUrl} alt="User Avatar" />}
-                            <AvatarFallback>U</AvatarFallback>
+                            <AvatarFallback>G</AvatarFallback>
                         </Avatar>
-                        <h3 className="text-xl font-semibold font-headline">Jane Doe</h3>
+                        <h3 className="text-xl font-semibold font-headline">gigi</h3>
                         <p className="text-sm text-muted-foreground">Level 5 Traveler</p>
                         <p className="text-xs text-muted-foreground mt-2 break-all">ID: {userId}</p>
                         <div className="mt-4 flex gap-2">
