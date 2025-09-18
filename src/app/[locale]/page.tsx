@@ -3,7 +3,7 @@ import { SosButton } from "@/components/home/SosButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Flame, MapPin, Shield, Trophy, Users } from "lucide-react";
+import { Flame, MapPin, Shield, Trophy, Users, AlertTriangle } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { challenges, leaderboard, userBadges, historicalSites } from "@/lib/data";
@@ -11,6 +11,7 @@ import { Link } from 'next-intl';
 import { HistoricalSiteMap } from "@/components/home/HistoricalSiteMap";
 import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
 import { useTranslations } from "next-intl";
+import { IncidentList } from "@/components/dashboard/IncidentList";
 
 export default function Home() {
   const t = useTranslations('HomePage');
@@ -73,10 +74,14 @@ export default function Home() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="lg:col-span-4">
           <CardHeader>
-            <CardTitle className="font-headline">{t('nearbySites')}</CardTitle>
+             <CardTitle className="font-headline flex items-center gap-2">
+                <AlertTriangle className="text-destructive" />
+                Live Incidents
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">Real-time SOS alerts from travelers nearby.</p>
           </CardHeader>
           <CardContent className="pl-2">
-            <HistoricalSiteMap />
+            <IncidentList />
           </CardContent>
         </Card>
         <Card className="lg:col-span-3 flex flex-col">
