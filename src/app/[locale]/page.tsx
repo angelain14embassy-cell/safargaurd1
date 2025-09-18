@@ -2,16 +2,10 @@
 import { SosButton } from "@/components/home/SosButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Flame, MapPin, Shield, Trophy, Users, AlertTriangle } from "lucide-react";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { challenges, leaderboard, userBadges, historicalSites } from "@/lib/data";
-import { Link } from 'next-intl';
-import { HistoricalSiteMap } from "@/components/home/HistoricalSiteMap";
+import { Flame, Shield, Trophy, Users } from "lucide-react";
+import { leaderboard, userBadges } from "@/lib/data";
 import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
 import { useTranslations } from "next-intl";
-import { LocalNews } from "@/components/dashboard/LocalNews";
 
 export default function Home() {
   const t = useTranslations('HomePage');
@@ -72,10 +66,7 @@ export default function Home() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <div className="lg:col-span-4">
-            <LocalNews />
-        </div>
-        <Card className="lg:col-span-3 flex flex-col">
+        <Card className="lg:col-span-7 flex flex-col">
           <CardHeader className="pb-4">
             <CardTitle className="font-headline">{t('emergencySOS')}</CardTitle>
           </CardHeader>
