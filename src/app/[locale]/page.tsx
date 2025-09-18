@@ -65,8 +65,10 @@ export default function Home() {
         </Card>
       </div>
 
+      <TouristHotspotsChart />
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-7 flex flex-col">
+        <Card className="lg:col-span-3 flex flex-col">
           <CardHeader className="pb-4">
             <CardTitle className="font-headline">{t('emergencySOS')}</CardTitle>
           </CardHeader>
@@ -77,11 +79,7 @@ export default function Home() {
             <SosButton />
           </CardContent>
         </Card>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-2">
-        <TouristHotspotsChart />
-        <Card className="lg:col-span-1">
+        <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle className="font-headline">{t('leaderboard')}</CardTitle>
           </CardHeader>
