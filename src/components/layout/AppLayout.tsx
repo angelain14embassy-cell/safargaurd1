@@ -23,12 +23,11 @@ import {
   QrCode,
   Users,
   Search,
-  Shield,
 } from "lucide-react";
 import { Link, usePathname } from "@/navigation";
 import { Header } from "./Header";
-import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
+import { Logo } from "./Logo";
 
 const menuItems = [
   { href: "/", label: "home", icon: Home },
@@ -49,12 +48,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <div className="flex items-center gap-2">
-            <div className="bg-primary rounded-md p-2 flex items-center justify-center">
-              <Shield className="w-6 h-6 text-primary-foreground" />
-            </div>
-            <h1 className="text-xl font-bold font-headline">SAFARGAURD</h1>
-          </div>
+          <Logo />
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
@@ -68,7 +62,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 >
                   <item.icon />
                   <span>{t(item.label as any)}</span>
-                </SidebarMenuButton>
+                </SiderbarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
