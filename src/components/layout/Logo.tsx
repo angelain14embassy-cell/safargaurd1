@@ -11,7 +11,7 @@ export function Logo() {
         className="size-10"
       />
       <h1 className="text-xl font-bold font-headline text-sidebar-foreground group-data-[collapsible=icon]:hidden">
-        SAFARGAURD
+        Safargaurd
       </h1>
     </div>
   );
