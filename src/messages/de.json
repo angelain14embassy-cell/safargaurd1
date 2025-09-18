@@ -10,7 +10,7 @@
     "sosDescription": "Drücken und halten Sie im Notfall die Taste. Ihr Standort wird an unser Einsatzteam gesendet.",
     "leaderboard": "Bestenliste",
     "topHotspots": "Top-Touristen-Hotspots",
-    "hotspotsDescription": "Monatliche Besucher (Scheindaten)"
+    "hotspotsDescription": "Monatliche Besucher (Letzte 30 Tage - Simuliert)"
   },
   "Sidebar": {
     "home": "Startseite",

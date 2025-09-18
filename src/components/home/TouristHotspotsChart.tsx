@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -13,8 +12,6 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
 } from '@/components/ui/chart';
 import { useTranslations } from 'next-intl';
 import { PieChart, Pie, Cell, Sector } from 'recharts';
@@ -68,7 +65,7 @@ const ActiveShape = (props: any) => {
 
   return (
     <g>
-      <text x={cx} y={cy} dy={8} textAnchor="middle" fill={fill}>
+      <text x={cx} y={cy} dy={8} textAnchor="middle" fill={fill} className="font-semibold text-sm">
         {payload.place.split(',')[0]}
       </text>
       <Sector
@@ -91,9 +88,9 @@ const ActiveShape = (props: any) => {
       />
       <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke={fill} fill="none" />
       <circle cx={ex} cy={ey} r={2} fill={fill} stroke="none" />
-      <text x={ex + (cos >= 0 ? 1 : -1) * 12} y={ey} textAnchor={textAnchor} fill="hsl(var(--foreground))">{`Visitors ${value}`}</text>
-      <text x={ex + (cos >= 0 ? 1 : -1) * 12} y={ey} dy={18} textAnchor={textAnchor} fill="hsl(var(--muted-foreground))">
-        {`(Rate ${(percent * 100).toFixed(2)}%)`}
+      <text x={ex + (cos >= 0 ? 1 : -1) * 12} y={ey} textAnchor={textAnchor} fill="hsl(var(--foreground))" className="text-xs">{`Visitors ${value.toLocaleString()}`}</text>
+      <text x={ex + (cos >= 0 ? 1 : -1) * 12} y={ey} dy={18} textAnchor={textAnchor} fill="hsl(var(--muted-foreground))" className="text-xs">
+        {`(Share ${(percent * 100).toFixed(2)}%)`}
       </text>
     </g>
   );
@@ -117,10 +114,10 @@ export function TouristHotspotsChart() {
         <CardTitle className="font-headline">{t('topHotspots')}</CardTitle>
         <CardDescription>{t('hotspotsDescription')} (Last 30 Days - Simulated)</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 pb-0">
+      <CardContent className="flex-1 pb-4">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[300px]"
+          className="mx-auto aspect-square max-h-[350px]"
         >
           <PieChart>
             <ChartTooltip
@@ -133,8 +130,8 @@ export function TouristHotspotsChart() {
               data={chartData}
               dataKey="visitors"
               nameKey="place"
-              innerRadius={60}
-              outerRadius={80}
+              innerRadius={70}
+              outerRadius={90}
               strokeWidth={2}
               onMouseEnter={onPieEnter}
             >

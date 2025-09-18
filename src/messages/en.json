@@ -1,4 +1,3 @@
-
 {
   "HomePage": {
     "title": "Home Dashboard",
@@ -11,7 +10,7 @@
     "sosDescription": "Press and hold the button in case of an emergency. Your location will be sent to our response team.",
     "leaderboard": "Leaderboard",
     "topHotspots": "Top Tourist Hotspots",
-    "hotspotsDescription": "Monthly visitors (mock data)"
+    "hotspotsDescription": "Monthly visitors (Last 30 Days - Simulated)"
   },
   "Sidebar": {
     "home": "Home",
