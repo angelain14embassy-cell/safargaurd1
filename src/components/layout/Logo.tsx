@@ -1,3 +1,4 @@
+
 export function Logo() {
     return (
       <div className="flex items-center gap-2">
@@ -53,4 +54,3 @@ export function Logo() {
       </div>
     );
   }
-  

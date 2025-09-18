@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import {
@@ -11,7 +10,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarInset,
-  SidebarTrigger,
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
