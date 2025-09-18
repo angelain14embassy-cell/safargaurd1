@@ -42,7 +42,8 @@ const identifyLocationPrompt = ai.definePrompt({
         city: z.string().describe("The city for the given coordinates."),
         country: z.string().describe("The country for the given coordinates."),
     })},
-    prompt: `Based on the latitude {{{latitude}}} and longitude {{{longitude}}}, identify the city and country.`,
+    system: "You are a helpful geography expert. Your task is to identify the precise city and country for a given set of latitude and longitude coordinates.",
+    prompt: `Based on the latitude {{{latitude}}} and longitude {{{longitude}}}, identify the city and country. Be as specific and accurate as possible.`,
 });
 
 
@@ -60,7 +61,7 @@ const getLocalNewsFlow = ai.defineFlow(
 
     const { city, country } = locationOutput;
     const locationString = `${city}, ${country}`;
-    const searchQuery = `news in ${locationString}`;
+    const searchQuery = `news in ${city}`;
     const rss_url = `https://news.google.com/rss/search?q=${searchQuery.replace(' ', '%20')}&hl=en-IN&gl=IN&ceid=IN:en`;
 
     try {
