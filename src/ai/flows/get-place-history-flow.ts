@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview Fetches the history of a specific place.
+ * @fileOverview This flow is currently not in use. Historical data is now statically stored.
  *
  * - getPlaceHistory - A function that fetches the history of a place.
  * - GetPlaceHistoryInput - The input type for the getPlaceHistory function.
@@ -45,6 +45,8 @@ const getPlaceHistoryFlow = ai.defineFlow(
     outputSchema: GetPlaceHistoryOutputSchema,
   },
   async (input) => {
+    // This flow is not actively used; history is now static in data.ts
+    // but we keep it functional to avoid build errors.
     const { output } = await prompt(input);
     return output!;
   }

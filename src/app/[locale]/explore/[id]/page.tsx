@@ -12,14 +12,6 @@ import Image from 'next/image';
 import { Link } from '@/navigation';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { getPlaceHistory } from '@/ai/flows/get-place-history-flow';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Suspense } from 'react';
-
-async function SiteHistory({ placeName }: { placeName: string }) {
-  const { history } = await getPlaceHistory({ placeName });
-  return <p className="text-muted-foreground whitespace-pre-line">{history}</p>;
-}
 
 export default function SiteDetailPage({ params }: { params: { id: string } }) {
   const site = historicalSites.find((s) => s.id === params.id);
@@ -57,13 +49,11 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
         <CardHeader>
           <CardTitle>History</CardTitle>
           <CardDescription>
-            AI-generated history of {site.name}.
+            A brief history of {site.name}.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Suspense fallback={<Skeleton className="h-32 w-full" />}>
-            <SiteHistory placeName={site.name} />
-          </Suspense>
+          <p className="text-muted-foreground whitespace-pre-line">{site.history}</p>
         </CardContent>
 
         <CardHeader>
