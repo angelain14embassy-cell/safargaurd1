@@ -11,7 +11,7 @@ import { Link } from 'next-intl';
 import { HistoricalSiteMap } from "@/components/home/HistoricalSiteMap";
 import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
 import { useTranslations } from "next-intl";
-import { IncidentList } from "@/components/dashboard/IncidentList";
+import { LocalNews } from "@/components/dashboard/LocalNews";
 
 export default function Home() {
   const t = useTranslations('HomePage');
@@ -72,18 +72,9 @@ export default function Home() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-4">
-          <CardHeader>
-             <CardTitle className="font-headline flex items-center gap-2">
-                <AlertTriangle className="text-destructive" />
-                Live Incidents
-            </CardTitle>
-            <p className="text-sm text-muted-foreground">Real-time SOS alerts from travelers nearby.</p>
-          </CardHeader>
-          <CardContent className="pl-2">
-            <IncidentList />
-          </CardContent>
-        </Card>
+        <div className="lg:col-span-4">
+            <LocalNews />
+        </div>
         <Card className="lg:col-span-3 flex flex-col">
           <CardHeader className="pb-4">
             <CardTitle className="font-headline">{t('emergencySOS')}</CardTitle>
