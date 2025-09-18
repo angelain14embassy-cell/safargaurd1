@@ -13,6 +13,7 @@ const firebaseConfig = {
   appId: "1:1234567890:web:abcdef123456",
 };
 
+// This pattern prevents Next.js from re-initializing the Firebase app on every hot-reload.
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const database = getDatabase(app);
 
