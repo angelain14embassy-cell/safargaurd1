@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -93,7 +92,7 @@ export default function ScannerPage() {
         stream.getTracks().forEach(track => track.stop());
       }
     };
-  }, []);
+  }, [toast]);
 
 
   return (
@@ -145,11 +144,13 @@ export default function ScannerPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>QR Code Scanned Successfully</AlertDialogTitle>
-            <AlertDialogDescription className="break-all">
+            <AlertDialogDescription>
               The following data was scanned:
-              <pre className="mt-2 p-2 bg-muted rounded-md text-muted-foreground">{result}</pre>
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <div className="break-all">
+            <pre className="mt-2 p-2 bg-muted rounded-md text-muted-foreground text-sm">{result}</pre>
+          </div>
           <AlertDialogFooter>
             <AlertDialogAction onClick={resetScanner}>Scan Again</AlertDialogAction>
           </AlertDialogFooter>
