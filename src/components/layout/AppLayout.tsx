@@ -60,7 +60,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 >
                   <item.icon />
                   <span>{t(item.label as any)}</span>
-                </SiderbarMenuButton>
+                </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
