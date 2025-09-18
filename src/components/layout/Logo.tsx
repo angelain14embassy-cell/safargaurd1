@@ -1,4 +1,20 @@
 export function Logo() {
+  const gradient = (
+    <linearGradient
+      id="logo-gradient"
+      x1="0"
+      y1="0"
+      x2="100"
+      y2="100"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop stopColor="#F472B6" />
+      <stop offset="0.3" stopColor="#F97316" />
+      <stop offset="0.6" stopColor="#10B981" />
+      <stop offset="1" stopColor="#3B82F6" />
+    </linearGradient>
+  );
+
   return (
     <div className="flex items-center gap-2">
       <svg
@@ -8,6 +24,7 @@ export function Logo() {
         xmlns="http://www.w3.org/2000/svg"
         className="size-10"
       >
+        <defs>{gradient}</defs>
         <path
           fillRule="evenodd"
           clipRule="evenodd"
@@ -40,21 +57,6 @@ export function Logo() {
         >
           SG
         </text>
-        <defs>
-          <linearGradient
-            id="logo-gradient"
-            x1="0"
-            y1="0"
-            x2="100"
-            y2="100"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#F472B6" />
-            <stop offset="0.3" stopColor="#F97316" />
-            <stop offset="0.6" stopColor="#10B981" />
-            <stop offset="1" stopColor="#3B82F6" />
-          </linearGradient>
-        </defs>
       </svg>
       <h1 className="text-xl font-bold font-headline text-sidebar-foreground group-data-[collapsible=icon]:hidden">
         SAFARGAURD
