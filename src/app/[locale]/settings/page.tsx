@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function SettingsPage() {
     const [apaarId, setApaarId] = useState("");
@@ -86,14 +87,14 @@ export default function SettingsPage() {
                             <Label className="text-base">Email Notifications</Label>
                             <p className="text-sm text-muted-foreground">Receive updates about your account and activity.</p>
                         </div>
-                        {isClient && <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} />}
+                        {isClient ? <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} /> : <Skeleton className="h-6 w-11" />}
                     </div>
                     <div className="flex flex-row items-center justify-between rounded-lg border p-4">
                         <div className="space-y-0.5">
                             <Label className="text-base">Push Notifications</Label>
                             <p className="text-sm text-muted-foreground">Get real-time alerts on your mobile device.</p>
                         </div>
-                        {isClient && <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} />}
+                        {isClient ? <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} /> : <Skeleton className="h-6 w-11" />}
                     </div>
                 </CardContent>
             </Card>
@@ -109,7 +110,7 @@ export default function SettingsPage() {
                             <Label className="text-base">Two-Factor Authentication</Label>
                             <p className="text-sm text-muted-foreground">Add an extra layer of security to your account.</p>
                         </div>
-                        {isClient && <Switch checked={is2faEnabled} onCheckedChange={setIs2faEnabled} />}
+                        {isClient ? <Switch checked={is2faEnabled} onCheckedChange={setIs2faEnabled} /> : <Skeleton className="h-6 w-11" />}
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="current-password">Current Password</Label>
