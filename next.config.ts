@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  turbopack: {},
 };
 
 export default withPWA(withNextIntl(nextConfig));
