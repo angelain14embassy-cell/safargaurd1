@@ -24,11 +24,12 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: {locale: string};
 }>) {
-  const messages = await getMessages();
-
+  
   if (!locales.includes(locale as any)) {
     notFound();
   }
+  
+  const messages = await getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
