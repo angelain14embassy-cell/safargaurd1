@@ -1,4 +1,3 @@
-
 'use client';
 import { SosButton } from "@/components/home/SosButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
