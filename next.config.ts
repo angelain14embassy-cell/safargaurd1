@@ -2,7 +2,7 @@ import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 import withPWAInit from 'next-pwa';
 
-const withNextIntl = createNextIntlPlugin();
+const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
 
 const withPWA = withPWAInit({
   dest: 'public',
@@ -12,6 +12,12 @@ const withPWA = withPWAInit({
 
 const nextConfig: NextConfig = {
   /* config options here */
+  turbopack: {
+    // This is required for some things to work properly in Turbopack.
+    resolveAlias: {
+      "next-intl/server": "next-intl/server.edge",
+    }
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
