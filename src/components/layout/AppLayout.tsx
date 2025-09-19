@@ -21,8 +21,7 @@ import {
   Users,
   Search,
 } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/navigation";
 import { Header } from "./Header";
 import { useTranslations } from "next-intl";
 import { Logo } from "./Logo";

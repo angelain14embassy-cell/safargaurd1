@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { documents } from "@/lib/data";
 import { FileScan, PlusCircle } from "lucide-react";
-import Link from 'next/link';
+import { Link } from '@/navigation';
 
 export default function DocumentsPage() {
     return (
