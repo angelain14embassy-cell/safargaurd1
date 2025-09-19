@@ -10,7 +10,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import * as feedparser from 'feedparser-promised';
+import Parser from 'rss-parser';
 
 const GetLocalNewsInputSchema = z.object({
   latitude: z.number().describe('The latitude for the news search.'),
@@ -46,7 +46,6 @@ const identifyLocationPrompt = ai.definePrompt({
     prompt: `Based on the latitude {{{latitude}}} and longitude {{{longitude}}}, identify the city and country. Be as specific and accurate as possible.`,
 });
 
-
 const getLocalNewsFlow = ai.defineFlow(
   {
     name: 'getLocalNewsFlow',
@@ -63,16 +62,16 @@ const getLocalNewsFlow = ai.defineFlow(
     const locationString = `${city}, ${country}`;
     const searchQuery = `news in ${city}`;
     const rss_url = `https://news.google.com/rss/search?q=${searchQuery.replace(' ', '%20')}&hl=en-IN&gl=IN&ceid=IN:en`;
+    
+    const parser = new Parser();
 
     try {
-        const articles = await feedparser.parse(rss_url, {
-            addmeta: false,
-        });
+        const feed = await parser.parseURL(rss_url);
 
-        const headlines = articles.slice(0, 5).map((entry: any) => ({
-            title: entry.title,
-            link: entry.link,
-            source: entry.source.title,
+        const headlines = feed.items.slice(0, 5).map((item) => ({
+            title: item.title || '',
+            link: item.link || '',
+            source: item.creator || 'N/A',
         }));
 
         return {
