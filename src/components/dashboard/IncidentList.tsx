@@ -3,13 +3,12 @@
 import { useState, useEffect } from "react";
 import { database } from "@/lib/firebase";
 import { ref, onValue, query, orderByChild, limitToLast } from "firebase/database";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { MapPin, Bot, Users, Phone } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Card, CardContent } from "../ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { cn } from "@/lib/utils";
 import { EmergencyContact, responseTeam } from "@/lib/data";
 
@@ -89,7 +88,7 @@ export function IncidentList() {
     return (
         <Card>
             <CardContent className="p-10 text-center text-muted-foreground">
-                <p>No incidents reported yet. The dashboard is live and will update automatically.</p>
+                <p>No incidents reported yet. The dashboard is live and will update automatically when an SOS is triggered.</p>
             </CardContent>
         </Card>
     );
@@ -97,75 +96,63 @@ export function IncidentList() {
 
   return (
     <Card>
-        <Accordion type="single" collapsible className="w-full">
-            <Table>
-                <TableHeader>
-                <TableRow>
-                    <TableHead className="w-[40px]"></TableHead>
-                    <TableHead>User ID</TableHead>
-                    <TableHead>Timestamp</TableHead>
-                    <TableHead>Priority</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right w-[200px]">Actions</TableHead>
-                </TableRow>
-                </TableHeader>
-                <TableBody>
+        <CardHeader>
+            <CardTitle>Incidents</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <Accordion type="single" collapsible className="w-full space-y-2">
                 {incidents.map((incident) => (
-                    <AccordionItem value={incident.id} key={incident.id} asChild>
-                        <>
-                            <TableRow>
-                                <TableCell className="px-4"><StatusIndicator priority={incident.priority} /></TableCell>
-                                <TableCell>{incident.userId.substring(0, 15)}...</TableCell>
-                                <TableCell>{new Date(incident.timestamp).toLocaleString()}</TableCell>
-                                <TableCell><PriorityBadge priority={incident.priority} /></TableCell>
-                                <TableCell>{incident.isPotentialFalseAlarm ? <Badge variant="outline">False Alarm?</Badge> : <Badge variant="secondary">Verified</Badge>}</TableCell>
-                                <TableCell className="text-right">
-                                    <Button variant="outline" size="sm" asChild>
+                     <AccordionItem value={incident.id} key={incident.id} className="border rounded-md px-4">
+                        <AccordionTrigger>
+                            <div className="flex items-center gap-4 text-sm w-full">
+                                <StatusIndicator priority={incident.priority} />
+                                <div className="flex-1 text-left">
+                                    <p className="font-semibold">{incident.userId.substring(0, 15)}...</p>
+                                    <p className="text-muted-foreground">{new Date(incident.timestamp).toLocaleString()}</p>
+                                </div>
+                                <div className="flex-1">
+                                    <PriorityBadge priority={incident.priority} />
+                                </div>
+                                <div className="flex-1">
+                                    {incident.isPotentialFalseAlarm ? <Badge variant="outline">False Alarm?</Badge> : <Badge variant="secondary">Verified</Badge>}
+                                </div>
+                            </div>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                             <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm bg-muted/30 rounded-md">
+                                <div className="md:col-span-1">
+                                    <h4 className="font-semibold flex items-center gap-2 mb-2"><Bot/> AI Analysis</h4>
+                                    <p className="text-muted-foreground"><strong className="text-foreground">Recommendation:</strong> {incident.recommendation}</p>
+                                    <p className="text-muted-foreground mt-1"><strong className="text-foreground">Reasoning:</strong> {incident.reasoning}</p>
+                                    <Button variant="outline" size="sm" asChild className="mt-4">
                                         <a href={`https://www.google.com/maps?q=${incident.latitude},${incident.longitude}`} target="_blank" rel="noopener noreferrer">
-                                            <MapPin className="mr-2 h-4 w-4" /> Location
+                                            <MapPin className="mr-2 h-4 w-4" /> View Location
                                         </a>
                                     </Button>
-                                    <AccordionTrigger asChild>
-                                        <Button variant="ghost" size="sm" className="ml-2">Details</Button>
-                                    </AccordionTrigger>
-                                </TableCell>
-                            </TableRow>
-                            <TableRow>
-                                <TableCell colSpan={6} className="p-0 border-b-0">
-                                    <AccordionContent>
-                                        <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm bg-muted/50">
-                                            <div className="md:col-span-1">
-                                                <h4 className="font-semibold flex items-center gap-2 mb-2"><Bot/> AI Analysis</h4>
-                                                <p className="text-muted-foreground"><strong className="text-foreground">Recommendation:</strong> {incident.recommendation}</p>
-                                                <p className="text-muted-foreground mt-1"><strong className="text-foreground">Reasoning:</strong> {incident.reasoning}</p>
+                                </div>
+                                <div className="md:col-span-1">
+                                    <h4 className="font-semibold flex items-center gap-2 mb-2"><Phone/> Emergency Contacts</h4>
+                                    <div className="space-y-2">
+                                        {incident.emergencyContacts?.map(contact => (
+                                            <div key={contact.id}>
+                                                <p className="text-foreground font-medium">{contact.name} <span className="text-muted-foreground">({contact.relationship})</span></p>
+                                                <p className="text-muted-foreground">{contact.phone}</p>
                                             </div>
-                                            <div className="md:col-span-1">
-                                                <h4 className="font-semibold flex items-center gap-2 mb-2"><Phone/> Emergency Contacts</h4>
-                                                <div className="space-y-2">
-                                                    {incident.emergencyContacts?.map(contact => (
-                                                        <div key={contact.id}>
-                                                            <p className="text-foreground font-medium">{contact.name} <span className="text-muted-foreground">({contact.relationship})</span></p>
-                                                            <p className="text-muted-foreground">{contact.phone}</p>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                            <div className="md:col-span-1">
-                                                <h4 className="font-semibold flex items-center gap-2 mb-2"><Users/> Response Team</h4>
-                                                <p className="text-muted-foreground"><strong className="text-foreground">Team:</strong> {responseTeam.name}</p>
-                                                <p className="text-muted-foreground"><strong className="text-foreground">Contact:</strong> {responseTeam.contact}</p>
-                                                <p className="text-muted-foreground"><strong className="text-foreground">Status:</strong> Dispatched</p>
-                                            </div>
-                                        </div>
-                                    </AccordionContent>
-                                </TableCell>
-                            </TableRow>
-                        </>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className="md:col-span-1">
+                                    <h4 className="font-semibold flex items-center gap-2 mb-2"><Users/> Response Team</h4>
+                                    <p className="text-muted-foreground"><strong className="text-foreground">Team:</strong> {responseTeam.name}</p>
+                                    <p className="text-muted-foreground"><strong className="text-foreground">Contact:</strong> {responseTeam.contact}</p>
+                                    <p className="text-muted-foreground"><strong className="text-foreground">Status:</strong> Dispatched</p>
+                                </div>
+                            </div>
+                        </AccordionContent>
                     </AccordionItem>
                 ))}
-                </TableBody>
-            </Table>
-        </Accordion>
+            </Accordion>
+        </CardContent>
     </Card>
   );
 }
