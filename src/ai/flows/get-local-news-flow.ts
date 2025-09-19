@@ -46,6 +46,7 @@ const identifyLocationPrompt = ai.definePrompt({
     prompt: `Based on the latitude {{{latitude}}} and longitude {{{longitude}}}, identify the city and country. Be as specific and accurate as possible.`,
 });
 
+
 const getLocalNewsFlow = ai.defineFlow(
   {
     name: 'getLocalNewsFlow',
