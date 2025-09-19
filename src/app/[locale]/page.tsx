@@ -5,7 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Flame, Shield, Trophy, Users } from "lucide-react";
 import { leaderboard, userBadges } from "@/lib/data";
-import { Link } from '@/navigation';
 import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
 import { useTranslations } from "next-intl";
 import { LocalNews } from "@/components/dashboard/LocalNews";
