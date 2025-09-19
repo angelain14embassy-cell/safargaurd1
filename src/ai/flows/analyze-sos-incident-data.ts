@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -10,6 +11,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { findNearbyPoliceStation } from '../tools/find-nearby-places';
 
 const EmergencyContactSchema = z.object({
   id: z.string(),
@@ -30,6 +32,12 @@ export type AnalyzeSOSIncidentDataInput = z.infer<
   typeof AnalyzeSOSIncidentDataInputSchema
 >;
 
+const ResponsiveTeamSchema = z.object({
+    name: z.string().describe('The name of the responsive team (e.g., police station).'),
+    address: z.string().describe('The address of the responsive team.'),
+    contact: z.string().describe('The contact phone number for the responsive team.'),
+});
+
 const AnalyzeSOSIncidentDataOutputSchema = z.object({
   priority: z
     .enum(['high', 'medium', 'low'])
@@ -42,6 +50,7 @@ const AnalyzeSOSIncidentDataOutputSchema = z.object({
   reasoning: z
     .string()
     .describe("The AI's reasoning behind the priority and false alarm assessment."),
+  responsiveTeam: ResponsiveTeamSchema.describe('The details of the nearest responsible emergency response team.'),
 });
 export type AnalyzeSOSIncidentDataOutput = z.infer<
   typeof AnalyzeSOSIncidentDataOutputSchema
@@ -57,6 +66,7 @@ const prompt = ai.definePrompt({
   name: 'analyzeSOSIncidentDataPrompt',
   input: {schema: AnalyzeSOSIncidentDataInputSchema},
   output: {schema: AnalyzeSOSIncidentDataOutputSchema},
+  tools: [findNearbyPoliceStation],
   prompt: `You are an AI assistant that analyzes SOS incident data to help prioritize responses.
 
   Analyze the following SOS incident data:
@@ -71,7 +81,11 @@ const prompt = ai.definePrompt({
 
   Based on this data, determine the priority (high, medium, or low) of the incident,
   whether it is a potential false alarm, and a recommendation on whether the alert
-  warrants immediate escalation. Provide a brief explanation of your reasoning.`,
+  warrants immediate escalation. 
+  
+  Most importantly, use the available tools to find the nearest police station to the incident's coordinates and populate the 'responsiveTeam' field in the output with its details.
+  
+  Provide a brief explanation of your reasoning for the priority and false alarm assessment.`,
 });
 
 const analyzeSOSIncidentDataFlow = ai.defineFlow(

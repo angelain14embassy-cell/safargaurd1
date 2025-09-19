@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from "react";
@@ -8,7 +9,7 @@ import { MapPin, Bot, Users, Phone, RefreshCw } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { cn } from "@/lib/utils";
-import { EmergencyContact, responseTeam } from "@/lib/data";
+import { EmergencyContact } from "@/lib/data";
 import { getIncidents } from "@/app/actions";
 import { Alert, AlertTitle, AlertDescription } from "../ui/alert";
 
@@ -24,6 +25,11 @@ type Incident = {
   recommendation: string;
   reasoning: string;
   emergencyContacts: EmergencyContact[];
+  responsiveTeam: {
+    name: string;
+    address: string;
+    contact: string;
+  };
 };
 
 const PriorityBadge = ({ priority }: { priority: Incident['priority'] }) => {
@@ -140,7 +146,7 @@ export function IncidentList() {
                                 </div>
                             </AccordionTrigger>
                             <AccordionContent>
-                                <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm bg-muted/30 rounded-md">
+                                <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm bg-muted/30 rounded-md">
                                     <div className="md:col-span-1">
                                         <h4 className="font-semibold flex items-center gap-2 mb-2"><Bot/> AI Analysis</h4>
                                         <p className="text-muted-foreground"><strong className="text-foreground">Recommendation:</strong> {incident.recommendation}</p>
@@ -163,10 +169,16 @@ export function IncidentList() {
                                         </div>
                                     </div>
                                     <div className="md:col-span-1">
-                                        <h4 className="font-semibold flex items-center gap-2 mb-2"><Users/> Response Team</h4>
-                                        <p className="text-muted-foreground"><strong className="text-foreground">Team:</strong> {responseTeam.name}</p>
-                                        <p className="text-muted-foreground"><strong className="text-foreground">Contact:</strong> {responseTeam.contact}</p>
-                                        <p className="text-muted-foreground"><strong className="text-foreground">Status:</strong> Dispatched</p>
+                                        <h4 className="font-semibold flex items-center gap-2 mb-2"><Users/> Responsive Team</h4>
+                                        {incident.responsiveTeam ? (
+                                            <>
+                                                <p className="text-foreground font-medium">{incident.responsiveTeam.name}</p>
+                                                <p className="text-muted-foreground">{incident.responsiveTeam.address}</p>
+                                                <p className="text-muted-foreground">Contact: {incident.responsiveTeam.contact}</p>
+                                            </>
+                                        ) : (
+                                            <p className="text-muted-foreground">No responsive team information available.</p>
+                                        )}
                                     </div>
                                 </div>
                             </AccordionContent>
