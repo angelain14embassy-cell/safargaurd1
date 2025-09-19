@@ -11,12 +11,20 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
+const EmergencyContactSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  relationship: z.string(),
+  phone: z.string(),
+});
+
 const AnalyzeSOSIncidentDataInputSchema = z.object({
   userId: z.string().describe('The unique ID of the user who triggered the SOS.'),
   latitude: z.number().describe('The latitude of the SOS incident.'),
   longitude: z.number().describe('The longitude of the SOS incident.'),
   timestamp: z.string().describe('The timestamp of when the SOS was triggered (ISO format).'),
-  userHistory: z.string().describe('A summary of the user\'s past SOS incidents, if any.'),
+  userHistory: z.string().describe("A summary of the user's past SOS incidents, if any."),
+  emergencyContacts: z.array(EmergencyContactSchema).describe("A list of the user's emergency contacts."),
 });
 export type AnalyzeSOSIncidentDataInput = z.infer<
   typeof AnalyzeSOSIncidentDataInputSchema
@@ -33,7 +41,7 @@ const AnalyzeSOSIncidentDataOutputSchema = z.object({
     z.string().describe('A recommendation on whether the alert warrants immediate escalation.'),
   reasoning: z
     .string()
-    .describe('The AI\'s reasoning behind the priority and false alarm assessment.'),
+    .describe("The AI's reasoning behind the priority and false alarm assessment."),
 });
 export type AnalyzeSOSIncidentDataOutput = z.infer<
   typeof AnalyzeSOSIncidentDataOutputSchema
@@ -56,6 +64,10 @@ const prompt = ai.definePrompt({
   - Location: Latitude {{{latitude}}}, Longitude {{{longitude}}}
   - Timestamp: {{{timestamp}}}
   - User History: {{{userHistory}}}
+  - Emergency Contacts:
+    {{#each emergencyContacts}}
+    - Name: {{this.name}}, Relationship: {{this.relationship}}, Phone: {{this.phone}}
+    {{/each}}
 
   Based on this data, determine the priority (high, medium, or low) of the incident,
   whether it is a potential false alarm, and a recommendation on whether the alert

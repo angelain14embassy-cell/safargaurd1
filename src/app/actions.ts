@@ -1,9 +1,10 @@
 'use server';
 
 import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
-import { getLocalNews, GetLocalNewsInput } from '@/ai/flows/get-local-news-flow';
+import { getLocalNews } from '@/ai/flows/get-local-news-flow';
 import { getPlaceHistory, GetPlaceHistoryInput } from '@/ai/flows/get-place-history-flow';
 import { database } from '@/lib/firebase';
+import { emergencyContacts } from '@/lib/data';
 import { ref, push, set, get, query, orderByChild, equalTo, limitToLast } from 'firebase/database';
 import { revalidatePath } from 'next/cache';
 
@@ -42,6 +43,7 @@ export async function triggerSOS(data: {
       longitude,
       timestamp: new Date().toISOString(),
       userHistory,
+      emergencyContacts: emergencyContacts, // Add emergency contacts to the data
     };
     
     // Call AI to analyze data

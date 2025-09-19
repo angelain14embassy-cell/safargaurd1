@@ -69,6 +69,24 @@ export const documents: Document[] = [
     { id: 'doc-3', name: 'Flight to SFO', type: 'Ticket', dateAdded: '2023-11-01', status: 'Pending' },
 ];
 
+export type EmergencyContact = {
+  id: string;
+  name: string;
+  relationship: string;
+  phone: string;
+};
+
+export const emergencyContacts: EmergencyContact[] = [
+  { id: 'contact-1', name: 'Anil Kumar', relationship: 'Father', phone: '+91 98765 43210' },
+  { id: 'contact-2', name: 'Sunita Kumar', relationship: 'Mother', phone: '+91 98765 43211' },
+];
+
+export const responseTeam = {
+  name: 'Regional Safety Unit - Delhi',
+  contact: '112',
+};
+
+
 export type HistoricalSite = {
   id: string;
   name: string;

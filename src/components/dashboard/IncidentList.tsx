@@ -7,10 +7,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { MapPin, Bot } from "lucide-react";
+import { MapPin, Bot, Users, Phone } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "../ui/card";
 import { cn } from "@/lib/utils";
+import { EmergencyContact, responseTeam } from "@/lib/data";
+
 
 type Incident = {
   id: string;
@@ -22,6 +24,7 @@ type Incident = {
   isPotentialFalseAlarm: boolean;
   recommendation: string;
   reasoning: string;
+  emergencyContacts: EmergencyContact[];
 };
 
 const PriorityBadge = ({ priority }: { priority: Incident['priority'] }) => {
@@ -131,15 +134,27 @@ export function IncidentList() {
                                 <TableCell colSpan={6} className="p-0 border-b-0">
                                     <AccordionContent>
                                         <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm bg-muted/50">
-                                            <div className="md:col-span-2">
+                                            <div className="md:col-span-1">
                                                 <h4 className="font-semibold flex items-center gap-2 mb-2"><Bot/> AI Analysis</h4>
                                                 <p className="text-muted-foreground"><strong className="text-foreground">Recommendation:</strong> {incident.recommendation}</p>
                                                 <p className="text-muted-foreground mt-1"><strong className="text-foreground">Reasoning:</strong> {incident.reasoning}</p>
                                             </div>
-                                            <div>
-                                                <h4 className="font-semibold mb-2">Details</h4>
-                                                <p className="text-muted-foreground">Lat: {incident.latitude}</p>
-                                                <p className="text-muted-foreground">Lon: {incident.longitude}</p>
+                                            <div className="md:col-span-1">
+                                                <h4 className="font-semibold flex items-center gap-2 mb-2"><Phone/> Emergency Contacts</h4>
+                                                <div className="space-y-2">
+                                                    {incident.emergencyContacts?.map(contact => (
+                                                        <div key={contact.id}>
+                                                            <p className="text-foreground font-medium">{contact.name} <span className="text-muted-foreground">({contact.relationship})</span></p>
+                                                            <p className="text-muted-foreground">{contact.phone}</p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div className="md:col-span-1">
+                                                <h4 className="font-semibold flex items-center gap-2 mb-2"><Users/> Response Team</h4>
+                                                <p className="text-muted-foreground"><strong className="text-foreground">Team:</strong> {responseTeam.name}</p>
+                                                <p className="text-muted-foreground"><strong className="text-foreground">Contact:</strong> {responseTeam.contact}</p>
+                                                <p className="text-muted-foreground"><strong className="text-foreground">Status:</strong> Dispatched</p>
                                             </div>
                                         </div>
                                     </AccordionContent>
