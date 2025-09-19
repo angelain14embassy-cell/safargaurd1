@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Flame, Shield, Trophy, Users } from "lucide-react";
 import { leaderboard, userBadges } from "@/lib/data";
-import { Link } from 'next-intl';
+import { Link } from '@/navigation';
 import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
 import { useTranslations } from "next-intl";
+import { LocalNews } from "@/components/dashboard/LocalNews";
 
 export default function Home() {
   const t = useTranslations('HomePage');
@@ -68,7 +69,25 @@ export default function Home() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-4">
+        <div className="lg:col-span-4">
+            <LocalNews />
+        </div>
+        <Card className="lg:col-span-3 flex flex-col">
+          <CardHeader className="pb-4">
+            <CardTitle className="font-headline">{t('emergencySOS')}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-1 flex-col items-center justify-center text-center p-6">
+            <p className="mb-4 text-muted-foreground">
+              {t('sosDescription')}
+            </p>
+            <SosButton />
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-2">
+        <TouristHotspotsChart />
+        <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="font-headline">{t('leaderboard')}</CardTitle>
           </CardHeader>
@@ -87,21 +106,6 @@ export default function Home() {
             </div>
           </CardContent>
         </Card>
-        <Card className="lg:col-span-3 flex flex-col">
-          <CardHeader className="pb-4">
-            <CardTitle className="font-headline">{t('emergencySOS')}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-1 flex-col items-center justify-center text-center p-6">
-            <p className="mb-4 text-muted-foreground">
-              {t('sosDescription')}
-            </p>
-            <SosButton />
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-2">
-        <TouristHotspotsChart />
       </div>
     </div>
   );
