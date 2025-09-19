@@ -3,9 +3,8 @@
 import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
 import { getLocalNews } from '@/ai/flows/get-local-news-flow';
 import { getPlaceHistory, GetPlaceHistoryInput } from '@/ai/flows/get-place-history-flow';
-import { database } from '@/lib/firebase';
 import { emergencyContacts } from '@/lib/data';
-import { ref, push, set, get, query, orderByChild, equalTo, limitToLast } from 'firebase/database';
+import { getIncidentsByUser, saveIncident, getRecentIncidents } from '@/lib/firebase-service';
 import { revalidatePath } from 'next/cache';
 
 export async function triggerSOS(data: {
@@ -19,19 +18,10 @@ export async function triggerSOS(data: {
       throw new Error("User ID and location are required.");
     }
     
-    // Get user history (simplified for now)
-    const incidentsRef = ref(database, 'incidents');
-    const userHistoryQuery = query(
-      incidentsRef,
-      orderByChild('userId'),
-      equalTo(userId),
-      limitToLast(5)
-    );
-    const snapshot = await get(userHistoryQuery);
+    const userIncidents = await getIncidentsByUser(userId);
     let userHistory = "No past incidents.";
-    if (snapshot.exists()) {
-        const incidents = snapshot.val();
-        const historySummary = Object.values(incidents).map((incident: any) => 
+    if (userIncidents.length > 0) {
+        const historySummary = userIncidents.map((incident: any) => 
             `Incident at ${new Date(incident.timestamp).toLocaleString()} - Priority: ${incident.priority || 'N/A'}`
         ).join('\n');
         userHistory = `Recent incidents:\n${historySummary}`;
@@ -50,20 +40,30 @@ export async function triggerSOS(data: {
     const analysis = await analyzeSOSIncidentData(incidentData);
 
     // Save to Firebase Realtime Database
-    const newIncidentRef = push(incidentsRef);
-    await set(newIncidentRef, {
+    const incidentId = await saveIncident({
       ...incidentData,
       ...analysis,
     });
 
     revalidatePath('/dashboard');
 
-    return { success: true, message: "SOS signal sent and analyzed.", incidentId: newIncidentRef.key };
+    return { success: true, message: "SOS signal sent and analyzed.", incidentId: incidentId };
 
   } catch (error) {
     console.error("SOS Error:", error);
     const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
     return { success: false, message: `Failed to send SOS. ${errorMessage}` };
+  }
+}
+
+export async function getIncidents() {
+  try {
+    const incidents = await getRecentIncidents(50);
+    return { success: true, incidents };
+  } catch (error) {
+    console.error("Fetch Incidents Error:", error);
+    const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+    return { success: false, message: `Failed to fetch incidents. ${errorMessage}` };
   }
 }
 
