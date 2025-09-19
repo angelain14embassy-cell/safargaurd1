@@ -1,6 +1,6 @@
 import admin from 'firebase-admin';
 
-// In a production environment like Vercel, the service account key
+// In a production environment, the service account key
 // should be stored as an environment variable.
 const serviceAccountString = process.env.FIREBASE_SERVICE_ACCOUNT_KEY_JSON;
 

@@ -35,6 +35,7 @@ export async function saveIncident(incidentData: any) {
     return { success: true, incidentId: newIncidentRef.key };
   } catch (error) {
     console.error('Error saving incident:', error);
-    return { success: false, message: 'Failed to save incident.' };
+    const errorMessage = error instanceof Error ? error.message : "An unknown error occurred"
+    return { success: false, message: `Failed to save incident: ${errorMessage}` };
   }
 }
