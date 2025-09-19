@@ -1,11 +1,10 @@
-
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { documents } from "@/lib/data";
 import { FileScan, PlusCircle } from "lucide-react";
-import { Link } from '@/navigation';
+import Link from 'next/link';
 
 export default function DocumentsPage() {
     return (

@@ -17,7 +17,7 @@ import {
 import { historicalSites } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
-import { Link } from '@/navigation';
+import Link from 'next/link';
 import { useGeolocation } from '@/lib/hooks';
 import { haversineDistance } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';

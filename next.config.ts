@@ -1,8 +1,5 @@
 import type {NextConfig} from 'next';
-import createNextIntlPlugin from 'next-intl/plugin';
 import withPWAInit from 'next-pwa';
-
-const withNextIntl = createNextIntlPlugin('./i18n.ts');
 
 const withPWA = withPWAInit({
   dest: 'public',
@@ -48,4 +45,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPWA(withNextIntl(nextConfig));
+export default withPWA(nextConfig);

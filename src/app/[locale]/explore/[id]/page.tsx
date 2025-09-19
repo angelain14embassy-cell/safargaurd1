@@ -9,7 +9,7 @@ import { historicalSites } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import Image from 'next/image';
-import { Link } from '@/navigation';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 

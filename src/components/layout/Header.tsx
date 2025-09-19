@@ -1,4 +1,3 @@
-
 "use client";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -15,7 +14,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUserId } from "@/lib/hooks";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Bell, Languages, Check } from "lucide-react";
-import { usePathname, useRouter, Link } from "@/navigation";
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useLocale } from "next-intl";
 
 const supportedLanguages = [
@@ -35,7 +35,9 @@ export function Header() {
   const locale = useLocale();
 
   const handleLanguageChange = (newLocale: string) => {
-    router.replace(pathname, {locale: newLocale});
+    // This will redirect to the same page with the new locale
+    const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
+    router.replace(newPath);
   };
 
 
