@@ -22,7 +22,7 @@ const supportedLanguages = [
     { code: 'hi', name: 'Hindi' },
     { code: 'ta', name: 'Tamil' },
     { code: 'fr', name: 'French' },
-    { code: 'es', name: 'Spanish' },
+    { code: 'es', 'name': 'Spanish' },
     { code: 'de', name: 'German' },
 ];
 
