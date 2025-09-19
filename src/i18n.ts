@@ -1,10 +1,6 @@
-import { notFound } from 'next/navigation';
-
-const locales = ['en', 'hi', 'es', 'fr', 'de', 'ta'];
-
-export async function getMessages(locale: string) {
-  // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale)) notFound();
+import {getRequestConfig} from 'next-intl/server';
  
-  return (await import(`./messages/${locale}.json`)).default;
-}
+export default getRequestConfig(async ({locale}) => ({
+  locale,
+  messages: (await import(`./messages/${locale}.json`)).default
+}));
