@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Flame, Shield, Trophy, Users } from "lucide-react";
 import { leaderboard, userBadges } from "@/lib/data";
+import { Link } from 'next-intl';
 import { TouristHotspotsChart } from "@/components/home/TouristHotspotsChart";
 import { useTranslations } from "next-intl";
 
@@ -66,20 +67,7 @@ export default function Home() {
         </Card>
       </div>
 
-      <TouristHotspotsChart />
-
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-3 flex flex-col">
-          <CardHeader className="pb-4">
-            <CardTitle className="font-headline">{t('emergencySOS')}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-1 flex-col items-center justify-center text-center p-6">
-            <p className="mb-4 text-muted-foreground">
-              {t('sosDescription')}
-            </p>
-            <SosButton />
-          </CardContent>
-        </Card>
         <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle className="font-headline">{t('leaderboard')}</CardTitle>
@@ -99,6 +87,21 @@ export default function Home() {
             </div>
           </CardContent>
         </Card>
+        <Card className="lg:col-span-3 flex flex-col">
+          <CardHeader className="pb-4">
+            <CardTitle className="font-headline">{t('emergencySOS')}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-1 flex-col items-center justify-center text-center p-6">
+            <p className="mb-4 text-muted-foreground">
+              {t('sosDescription')}
+            </p>
+            <SosButton />
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-2">
+        <TouristHotspotsChart />
       </div>
     </div>
   );
