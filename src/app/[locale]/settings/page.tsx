@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -151,7 +150,7 @@ export default function SettingsPage() {
                                 <Label className="text-base flex items-center gap-2">
                                     <ShieldCheck className="w-5 h-5 text-destructive" />
                                     DigiLocker APAAR ID
-                               - </Label>
+                                </Label>
                                 <p className="text-sm text-muted-foreground">Verify your identity to unlock all features.</p>
                             </div>
                             <AlertDialog>
