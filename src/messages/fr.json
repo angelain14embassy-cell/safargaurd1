@@ -1,3 +1,4 @@
+
 {
   "HomePage": {
     "title": "Tableau de bord d'accueil",
@@ -10,7 +11,7 @@
     "sosDescription": "Appuyez et maintenez le bouton en cas d'urgence. Votre position sera envoyée à notre équipe d'intervention.",
     "leaderboard": "Classement",
     "topHotspots": "Meilleurs Sites Touristiques",
-    "hotspotsDescription": "Visiteurs mensuels (30 derniers jours - Simulé)"
+    "hotspotsDescription": "Visiteurs mensuels (données fictives)"
   },
   "Sidebar": {
     "home": "Accueil",

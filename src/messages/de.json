@@ -1,3 +1,4 @@
+
 {
   "HomePage": {
     "title": "Start-Dashboard",
@@ -10,7 +11,7 @@
     "sosDescription": "Drücken und halten Sie im Notfall die Taste. Ihr Standort wird an unser Einsatzteam gesendet.",
     "leaderboard": "Bestenliste",
     "topHotspots": "Top-Touristen-Hotspots",
-    "hotspotsDescription": "Monatliche Besucher (Letzte 30 Tage - Simuliert)"
+    "hotspotsDescription": "Monatliche Besucher (Scheindaten)"
   },
   "Sidebar": {
     "home": "Startseite",
