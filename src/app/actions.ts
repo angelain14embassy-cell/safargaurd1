@@ -1,7 +1,7 @@
 'use server';
 
 import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
-import { getLocalNews, GetLocalNewsInput } from '@/ai/flows/get-local-news-flow';
+import { getLocalNews } from '@/ai/flows/get-local-news-flow';
 import { emergencyContacts } from '@/lib/data';
 import { getIncidents, saveIncident } from '@/lib/firebase-service';
 
