@@ -11,7 +11,6 @@ import {notFound} from 'next/navigation';
 export const metadata: Metadata = {
   title: 'SAFARGAURD',
   description: 'Your trusted travel safety companion.',
-  manifest: '/manifest.json',
 };
 
 export function generateStaticParams() {
