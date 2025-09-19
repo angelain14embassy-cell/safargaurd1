@@ -22,13 +22,13 @@ const supportedLanguages = [
     { code: 'hi', name: 'Hindi' },
     { code: 'ta', name: 'Tamil' },
     { code: 'fr', name: 'French' },
-    { code: 'es', 'name': 'Spanish' },
+    { code: 'es', name: 'Spanish' },
     { code: 'de', name: 'German' },
 ];
 
 export function Header() {
   const userId = useUserId();
-  const avatarImage = PlaceHolderImages.find((p) => p.id === "avatar-1");
+  const avatarImage = PlaceHolderImages.find((p) => p.id === "avatar-gia");
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
@@ -83,7 +83,7 @@ export function Header() {
                     data-ai-hint={avatarImage.imageHint}
                   />
                 )}
-                <AvatarFallback>U</AvatarFallback>
+                <AvatarFallback>R</AvatarFallback>
               </Avatar>
               <span className="sr-only">Toggle user menu</span>
             </Button>
