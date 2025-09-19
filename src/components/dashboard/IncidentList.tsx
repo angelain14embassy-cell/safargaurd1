@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { MapPin, ExternalLink, Bot } from "lucide-react";
+import { MapPin, Bot } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "../ui/card";
 import { cn } from "@/lib/utils";
@@ -94,61 +94,63 @@ export function IncidentList() {
 
   return (
     <Card>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-[40px]"></TableHead>
-            <TableHead>User ID</TableHead>
-            <TableHead>Timestamp</TableHead>
-            <TableHead>Priority</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {incidents.map((incident) => (
-            <Accordion key={incident.id} type="single" collapsible asChild>
-                 <AccordionItem value={incident.id} asChild>
-                    <TableRow>
-                        <TableCell colSpan={6} className="p-0">
-                            <div className="flex w-full items-center">
-                                <div className="px-4"><StatusIndicator priority={incident.priority} /></div>
-                                <div className="py-4 flex-1">{incident.userId.substring(0, 15)}...</div>
-                                <div className="py-4 flex-1">{new Date(incident.timestamp).toLocaleString()}</div>
-                                <div className="py-4 flex-1"><PriorityBadge priority={incident.priority} /></div>
-                                <div className="py-4 flex-1">{incident.isPotentialFalseAlarm ? <Badge variant="outline">False Alarm?</Badge> : <Badge variant="secondary">Verified</Badge>}</div>
-                                <div className="py-4 flex-1 text-right pr-4 space-x-2">
+        <Accordion type="single" collapsible className="w-full">
+            <Table>
+                <TableHeader>
+                <TableRow>
+                    <TableHead className="w-[40px]"></TableHead>
+                    <TableHead>User ID</TableHead>
+                    <TableHead>Timestamp</TableHead>
+                    <TableHead>Priority</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right w-[200px]">Actions</TableHead>
+                </TableRow>
+                </TableHeader>
+                <TableBody>
+                {incidents.map((incident) => (
+                    <AccordionItem value={incident.id} key={incident.id} asChild>
+                        <>
+                            <TableRow>
+                                <TableCell className="px-4"><StatusIndicator priority={incident.priority} /></TableCell>
+                                <TableCell>{incident.userId.substring(0, 15)}...</TableCell>
+                                <TableCell>{new Date(incident.timestamp).toLocaleString()}</TableCell>
+                                <TableCell><PriorityBadge priority={incident.priority} /></TableCell>
+                                <TableCell>{incident.isPotentialFalseAlarm ? <Badge variant="outline">False Alarm?</Badge> : <Badge variant="secondary">Verified</Badge>}</TableCell>
+                                <TableCell className="text-right">
                                     <Button variant="outline" size="sm" asChild>
                                         <a href={`https://www.google.com/maps?q=${incident.latitude},${incident.longitude}`} target="_blank" rel="noopener noreferrer">
                                             <MapPin className="mr-2 h-4 w-4" /> Location
                                         </a>
                                     </Button>
                                     <AccordionTrigger asChild>
-                                        <Button variant="ghost" size="sm">Details</Button>
+                                        <Button variant="ghost" size="sm" className="ml-2">Details</Button>
                                     </AccordionTrigger>
-                                </div>
-                            </div>
-                            <AccordionContent className="bg-muted/50">
-                                <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                                    <div className="md:col-span-2">
-                                        <h4 className="font-semibold flex items-center gap-2 mb-2"><Bot/> AI Analysis</h4>
-                                        <p className="text-muted-foreground"><strong className="text-foreground">Recommendation:</strong> {incident.recommendation}</p>
-                                        <p className="text-muted-foreground mt-1"><strong className="text-foreground">Reasoning:</strong> {incident.reasoning}</p>
-                                    </div>
-                                    <div>
-                                        <h4 className="font-semibold mb-2">Details</h4>
-                                        <p className="text-muted-foreground">Lat: {incident.latitude}</p>
-                                        <p className="text-muted-foreground">Lon: {incident.longitude}</p>
-                                    </div>
-                                </div>
-                            </AccordionContent>
-                        </TableCell>
-                    </TableRow>
-                 </AccordionItem>
-            </Accordion>
-          ))}
-        </TableBody>
-      </Table>
+                                </TableCell>
+                            </TableRow>
+                            <TableRow>
+                                <TableCell colSpan={6} className="p-0 border-b-0">
+                                    <AccordionContent>
+                                        <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm bg-muted/50">
+                                            <div className="md:col-span-2">
+                                                <h4 className="font-semibold flex items-center gap-2 mb-2"><Bot/> AI Analysis</h4>
+                                                <p className="text-muted-foreground"><strong className="text-foreground">Recommendation:</strong> {incident.recommendation}</p>
+                                                <p className="text-muted-foreground mt-1"><strong className="text-foreground">Reasoning:</strong> {incident.reasoning}</p>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-semibold mb-2">Details</h4>
+                                                <p className="text-muted-foreground">Lat: {incident.latitude}</p>
+                                                <p className="text-muted-foreground">Lon: {incident.longitude}</p>
+                                            </div>
+                                        </div>
+                                    </AccordionContent>
+                                </TableCell>
+                            </TableRow>
+                        </>
+                    </AccordionItem>
+                ))}
+                </TableBody>
+            </Table>
+        </Accordion>
     </Card>
   );
 }
