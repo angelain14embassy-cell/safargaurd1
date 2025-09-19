@@ -9,6 +9,7 @@ import {getMessages} from 'next-intl/server';
 export const metadata: Metadata = {
   title: 'SAFARGAURD',
   description: 'Your trusted travel safety companion.',
+  manifest: '/manifest.json',
 };
 
 export default async function RootLayout({
