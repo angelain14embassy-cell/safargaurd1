@@ -27,7 +27,8 @@ export default async function RootLayout({
 }>) {
 
   // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale as any)) notFound();
+  const isValidLocale = locales.some((cur) => cur === locale);
+  if (!isValidLocale) notFound();
  
   // Enable static rendering
   unstable_setRequestLocale(locale);
