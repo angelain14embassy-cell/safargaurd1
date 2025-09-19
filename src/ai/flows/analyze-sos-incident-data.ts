@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -46,7 +45,7 @@ const AnalyzeSOSIncidentDataOutputSchema = z.object({
     .boolean()
     .describe('Whether the incident is likely a false alarm.'),
   recommendation:
-    z.string().describe('A recommendation on whether the alert warrants immediate escalation.'),
+    z.string().describe('A recommendation on whether the alert warrants immediate escalation, and should an SMS be sent to the contacts.'),
   reasoning: z
     .string()
     .describe("The AI's reasoning behind the priority and false alarm assessment."),
@@ -81,7 +80,7 @@ const prompt = ai.definePrompt({
 
   Based on this data, determine the priority (high, medium, or low) of the incident,
   whether it is a potential false alarm, and a recommendation on whether the alert
-  warrants immediate escalation. 
+  warrants immediate escalation and if an SMS should be sent to the emergency contacts.
   
   Most importantly, use the available tools to find the nearest police station to the incident's coordinates and populate the 'responsiveTeam' field in the output with its details.
   

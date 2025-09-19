@@ -82,11 +82,6 @@ export const emergencyContacts: EmergencyContact[] = [
   { id: 'contact-2', name: 'Sunita Kumar', relationship: 'Mother', phone: '+91 98765 43211' },
 ];
 
-export const responseTeam = {
-  name: 'Regional Safety Unit - Delhi',
-  contact: '112',
-};
-
 
 export type HistoricalSite = {
   id: string;

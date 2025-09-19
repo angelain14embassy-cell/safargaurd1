@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { CheckCircle, ShieldCheck, Trash2, UserPlus, Phone } from "lucide-react";
+import { CheckCircle, ShieldCheck } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,8 +19,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { Skeleton } from "@/components/ui/skeleton";
-import { emergencyContacts as initialContacts } from "@/lib/data";
 
 export default function SettingsPage() {
     const [apaarId, setApaarId] = useState("");
@@ -30,7 +28,6 @@ export default function SettingsPage() {
     const [emailNotifications, setEmailNotifications] = useState(true);
     const [pushNotifications, setPushNotifications] = useState(true);
     const [isClient, setIsClient] = useState(false);
-    const [emergencyContacts, setEmergencyContacts] = useState(initialContacts);
 
     useEffect(() => {
         setIsClient(true);
@@ -76,33 +73,6 @@ export default function SettingsPage() {
                     <Button>Update Account</Button>
                 </CardContent>
             </Card>
-
-            <Card>
-                <CardHeader>
-                    <CardTitle>Emergency Contacts</CardTitle>
-                    <CardDescription>These contacts will be notified in an SOS situation.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    {emergencyContacts.map(contact => (
-                        <div key={contact.id} className="flex items-center justify-between rounded-lg border p-4">
-                            <div className="flex items-center gap-4">
-                                <Phone className="w-5 h-5 text-muted-foreground" />
-                                <div>
-                                    <p className="font-medium">{contact.name}</p>
-                                    <p className="text-sm text-muted-foreground">{contact.relationship} - {contact.phone}</p>
-                                </div>
-                            </div>
-                            <Button variant="ghost" size="icon">
-                                <Trash2 className="w-4 h-4 text-destructive" />
-                            </Button>
-                        </div>
-                    ))}
-                     <Button variant="outline" className="w-full">
-                        <UserPlus className="mr-2 h-4 w-4" />
-                        Add Contact
-                    </Button>
-                </CardContent>
-            </Card>
             
             <Card>
                 <CardHeader>
@@ -115,14 +85,14 @@ export default function SettingsPage() {
                             <Label className="text-base">Email Notifications</Label>
                             <p className="text-sm text-muted-foreground">Receive updates about your account and activity.</p>
                         </div>
-                        {isClient ? <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} /> : <Skeleton className="h-6 w-11" />}
+                        {isClient && <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} />}
                     </div>
                     <div className="flex flex-row items-center justify-between rounded-lg border p-4">
                         <div className="space-y-0.5">
                             <Label className="text-base">Push Notifications</Label>
                             <p className="text-sm text-muted-foreground">Get real-time alerts on your mobile device.</p>
                         </div>
-                        {isClient ? <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} /> : <Skeleton className="h-6 w-11" />}
+                        {isClient && <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} />}
                     </div>
                 </CardContent>
             </Card>
@@ -138,7 +108,7 @@ export default function SettingsPage() {
                             <Label className="text-base">Two-Factor Authentication</Label>
                             <p className="text-sm text-muted-foreground">Add an extra layer of security to your account.</p>
                         </div>
-                        {isClient ? <Switch checked={is2faEnabled} onCheckedChange={setIs2faEnabled} /> : <Skeleton className="h-6 w-11" />}
+                        {isClient && <Switch checked={is2faEnabled} onCheckedChange={setIs2faEnabled} />}
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="current-password">Current Password</Label>

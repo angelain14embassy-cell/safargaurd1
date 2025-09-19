@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from "react";
@@ -116,8 +115,8 @@ export function IncidentList() {
                 <CardTitle>Incidents</CardTitle>
                 <CardDescription>Live feed of recent SOS incidents.</CardDescription>
             </div>
-            <Button variant="outline" size="sm" onClick={fetchIncidents}>
-                <RefreshCw className="h-4 w-4 mr-2" />
+            <Button variant="outline" size="sm" onClick={fetchIncidents} disabled={loading}>
+                <RefreshCw className={cn("h-4 w-4 mr-2", loading && "animate-spin")} />
                 Refresh
             </Button>
         </CardHeader>
