@@ -2,10 +2,8 @@
 
 import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
 import { getLocalNews, GetLocalNewsInput } from '@/ai/flows/get-local-news-flow';
-import { getPlaceHistory, GetPlaceHistoryInput } from '@/ai/flows/get-place-history-flow';
 import { emergencyContacts } from '@/lib/data';
-import { getIncidentsByUser, saveIncident, getRecentIncidents } from '@/lib/firebase-service';
-import { revalidatePath } from 'next/cache';
+import { getIncidents, saveIncident } from '@/lib/firebase-service';
 
 export async function triggerSOS(data: {
   userId: string;
@@ -18,10 +16,14 @@ export async function triggerSOS(data: {
       throw new Error("User ID and location are required.");
     }
     
-    const userIncidents = await getIncidentsByUser(userId);
+    // In a real app, user history and contacts would be fetched for the specific user.
+    // For this demo, we'll use static data.
+    const allIncidents = await getIncidents();
+    const userHistoryIncidents = allIncidents.filter(inc => inc.userId === userId).slice(0, 5);
+    
     let userHistory = "No past incidents.";
-    if (userIncidents.length > 0) {
-        const historySummary = userIncidents.map((incident: any) => 
+    if (userHistoryIncidents.length > 0) {
+        const historySummary = userHistoryIncidents.map((incident: any) => 
             `Incident at ${new Date(incident.timestamp).toLocaleString()} - Priority: ${incident.priority || 'N/A'}`
         ).join('\n');
         userHistory = `Recent incidents:\n${historySummary}`;
@@ -33,37 +35,28 @@ export async function triggerSOS(data: {
       longitude,
       timestamp: new Date().toISOString(),
       userHistory,
-      emergencyContacts: emergencyContacts, // Add emergency contacts to the data
+      emergencyContacts,
     };
     
     // Call AI to analyze data
     const analysis = await analyzeSOSIncidentData(incidentData);
 
     // Save to Firebase Realtime Database
-    const incidentId = await saveIncident({
+    const result = await saveIncident({
       ...incidentData,
       ...analysis,
     });
 
-    revalidatePath('/dashboard');
+    if (!result.success) {
+        throw new Error(result.message);
+    }
 
-    return { success: true, message: "SOS signal sent and analyzed.", incidentId: incidentId };
+    return { success: true, message: "SOS signal sent and analyzed.", incidentId: result.incidentId };
 
   } catch (error) {
     console.error("SOS Error:", error);
     const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
     return { success: false, message: `Failed to send SOS. ${errorMessage}` };
-  }
-}
-
-export async function getIncidents() {
-  try {
-    const incidents = await getRecentIncidents(50);
-    return { success: true, incidents };
-  } catch (error) {
-    console.error("Fetch Incidents Error:", error);
-    const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
-    return { success: false, message: `Failed to fetch incidents. ${errorMessage}` };
   }
 }
 
@@ -78,13 +71,6 @@ export async function fetchLocalNews(data: { latitude: number; longitude: number
     }
 }
 
-export async function fetchPlaceHistory(data: GetPlaceHistoryInput) {
-    try {
-        const history = await getPlaceHistory(data);
-        return { success: true, history };
-    } catch (error) {
-        console.error("History Fetching Error:", error);
-        const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
-        return { success: false, message: `Failed to fetch history. ${errorMessage}` };
-    }
+export async function fetchIncidents() {
+    return await getIncidents();
 }
