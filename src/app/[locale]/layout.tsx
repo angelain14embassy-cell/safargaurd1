@@ -4,12 +4,19 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import {NextIntlClientProvider} from 'next-intl';
-import {getMessages} from 'next-intl/server';
+import {getMessages, unstable_setRequestLocale} from 'next-intl/server';
+import {locales} from '@/navigation';
+import {notFound} from 'next/navigation';
 
 export const metadata: Metadata = {
   title: 'SAFARGAURD',
   description: 'Your trusted travel safety companion.',
+  manifest: '/manifest.json',
 };
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({locale}));
+}
 
 export default async function RootLayout({
   children,
@@ -18,7 +25,19 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: {locale: string};
 }>) {
-  const messages = await getMessages();
+
+  // Validate that the incoming `locale` parameter is valid
+  if (!locales.includes(locale as any)) notFound();
+ 
+  // Enable static rendering
+  unstable_setRequestLocale(locale);
+
+  let messages;
+  try {
+    messages = (await import(`../../messages/${locale}.json`)).default;
+  } catch (error) {
+    notFound();
+  }
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -37,3 +56,5 @@ export default async function RootLayout({
         </NextIntlClientProvider>
       </body>
     </html>
+  );
+}
