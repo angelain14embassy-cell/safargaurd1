@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from "react";
+import { database } from "@/lib/firebase";
+import { ref, onValue, query, orderByChild, limitToLast } from "firebase/database";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -9,8 +11,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "../ui/card";
 import { cn } from "@/lib/utils";
 import { EmergencyContact } from "@/lib/data";
-import { getIncidents } from "@/app/actions";
-import { useInterval } from "react-use";
 
 type Incident = {
   id: string;
@@ -52,20 +52,29 @@ export function IncidentList() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchIncidents = async () => {
-    const incidentsData = await getIncidents();
-    setIncidents(incidentsData as Incident[]);
-    setLoading(false);
-  }
-  
   useEffect(() => {
-    fetchIncidents();
+    const incidentsRef = ref(database, 'incidents');
+    const recentIncidentsQuery = query(incidentsRef, orderByChild('timestamp'), limitToLast(50));
+
+    const unsubscribe = onValue(recentIncidentsQuery, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        const incidentsList: Incident[] = Object.keys(data)
+          .map((key) => ({
+            id: key,
+            ...data[key],
+          }))
+          .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+        setIncidents(incidentsList);
+      }
+      setLoading(false);
+    }, (error) => {
+        console.error(error);
+        setLoading(false);
+    });
+
+    return () => unsubscribe();
   }, []);
-
-  useInterval(() => {
-    fetchIncidents();
-  }, 30000); // Poll every 30 seconds
-
 
   if (loading) {
     return (
