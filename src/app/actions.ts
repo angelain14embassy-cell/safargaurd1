@@ -19,7 +19,6 @@ export async function triggerSOS(data: {
       throw new Error("User ID and location are required.");
     }
     
-    // Get user history (simplified for now)
     const incidentsRef = ref(database, 'incidents');
     const userHistoryQuery = query(
       incidentsRef,
