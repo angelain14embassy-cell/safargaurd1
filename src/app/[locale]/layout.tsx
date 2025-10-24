@@ -4,7 +4,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import {NextIntlClientProvider} from 'next-intl';
-import {getMessages, getLocale} from 'next-intl/server';
+import {getLocale, getMessages} from 'next-intl/server';
 import {locales} from '@/navigation';
 import {notFound} from 'next/navigation';
 
