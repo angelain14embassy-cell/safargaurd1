@@ -1,7 +1,10 @@
 import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import {config} from 'dotenv';
 
-const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
+config();
+
+const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   /* config options here */
