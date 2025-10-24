@@ -3,7 +3,7 @@
 import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
 import { getLocalNews } from '@/ai/flows/get-local-news-flow';
 import { emergencyContacts } from '@/lib/data';
-import { getIncidents, saveIncident } from '@/lib/firebase-service';
+import { getIncidents as getIncidentsFromDB, saveIncident } from '@/lib/firebase-service';
 
 export async function triggerSOS(data: {
   userId: string;
@@ -18,7 +18,7 @@ export async function triggerSOS(data: {
     
     // In a real app, user history and contacts would be fetched for the specific user.
     // For this demo, we'll use static data.
-    const allIncidents = await getIncidents();
+    const allIncidents = await getIncidentsFromDB();
     const userHistoryIncidents = allIncidents.filter(inc => inc.userId === userId).slice(0, 5);
     
     let userHistory = "No past incidents.";
@@ -71,6 +71,6 @@ export async function fetchLocalNews(data: { latitude: number; longitude: number
     }
 }
 
-export async function fetchIncidents() {
-    return await getIncidents();
+export async function getIncidents() {
+    return await getIncidentsFromDB();
 }

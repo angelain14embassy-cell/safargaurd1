@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "../ui/card";
 import { cn } from "@/lib/utils";
 import { EmergencyContact } from "@/lib/data";
-import { fetchIncidents } from "@/app/actions";
+import { getIncidents } from "@/app/actions";
 import { useInterval } from "react-use";
 
 type Incident = {
@@ -52,18 +52,18 @@ export function IncidentList() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const getIncidents = async () => {
-    const incidentsData = await fetchIncidents();
+  const fetchIncidents = async () => {
+    const incidentsData = await getIncidents();
     setIncidents(incidentsData as Incident[]);
     setLoading(false);
   }
   
   useEffect(() => {
-    getIncidents();
+    fetchIncidents();
   }, []);
 
   useInterval(() => {
-    getIncidents();
+    fetchIncidents();
   }, 30000); // Poll every 30 seconds
 
 
