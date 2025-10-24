@@ -6,7 +6,7 @@ import { getPlaceHistory, GetPlaceHistoryInput } from '@/ai/flows/get-place-hist
 import { database } from '@/lib/firebase';
 import { ref, push, set, get, query, orderByChild, equalTo, limitToLast } from 'firebase/database';
 import { revalidatePath } from 'next/cache';
-import { emergencyContacts } from './lib/data';
+import { emergencyContacts } from '@/lib/data';
 
 export async function triggerSOS(data: {
   userId: string;
