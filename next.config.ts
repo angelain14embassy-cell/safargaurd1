@@ -1,5 +1,8 @@
 import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import {config} from 'dotenv';
+
+config();
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -33,12 +36,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      config.externals.push('handlebars');
-    }
-    return config;
-  }
 };
 
 export default withNextIntl(nextConfig);
