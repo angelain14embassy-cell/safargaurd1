@@ -1,5 +1,8 @@
 import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import {config} from 'dotenv';
+
+config();
 
 const withNextIntl = createNextIntlPlugin();
 
