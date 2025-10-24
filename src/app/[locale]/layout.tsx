@@ -4,7 +4,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import {NextIntlClientProvider} from 'next-intl';
-import {getMessages} from 'next-intl/server';
+import {getMessages, getLocale} from 'next-intl/server';
 import {locales} from '@/navigation';
 import {notFound} from 'next/navigation';
 
@@ -19,13 +19,15 @@ export function generateStaticParams() {
 
 export default async function RootLayout({
   children,
-  params: {locale}
+  params
 }: Readonly<{
   children: React.ReactNode;
   params: {locale: string};
 }>) {
-  
-  if (!locales.includes(locale as any)) {
+  const locale = await getLocale();
+
+  // Validate that the incoming `locale` parameter is valid
+  if (!locales.includes(params.locale as any)) {
     notFound();
   }
   
