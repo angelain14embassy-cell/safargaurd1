@@ -1,124 +1,123 @@
-
 {
   "placeholderImages": [
     {
       "id": "map-home",
       "description": "A stylized map showing nearby check-in points for the user.",
-      "imageUrl": "https://picsum.photos/seed/map1/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1717343824623-06293a62a70d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2MTMwMzY4NXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "city map"
     },
     {
       "id": "avatar-gia",
       "description": "User avatar for Rhea, a student traveler",
-      "imageUrl": "https://picsum.photos/seed/student-rhea/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1706117386176-e0eab81b9abc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c21pbGluZyUyMHN0dWRlbnR8ZW58MHx8fHwxNzYxMjE4NTU5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "smiling student"
     },
     {
       "id": "avatar-1",
       "description": "User avatar for Angela",
-      "imageUrl": "https://picsum.photos/seed/avatar1/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTI1ODc2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
       "id": "avatar-2",
       "description": "User avatar for Muskan",
-      "imageUrl": "https://picsum.photos/seed/avatar2/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTI1ODc2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
       "id": "avatar-3",
       "description": "User avatar for Kanak",
-      "imageUrl": "https://picsum.photos/seed/avatar3/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjEyMjc5NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
       "id": "avatar-4",
       "description": "User avatar for Diya",
-      "imageUrl": "https://picsum.photos/seed/avatar4/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTI1ODc2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
       "id": "avatar-5",
       "description": "User avatar for Archana",
-      "imageUrl": "https://picsum.photos/seed/avatar5/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjEyMjc5NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
       "id": "avatar-6",
       "description": "User avatar for Dharya",
-      "imageUrl": "https://picsum.photos/seed/avatar6/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1636377985931-898218afd306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjEyNTU5NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man portrait"
     },
     {
       "id": "hampi",
       "description": "The ancient ruins of Hampi",
-      "imageUrl": "https://picsum.photos/seed/hampi/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1580102488613-fa55ab5de62a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhbmNpZW50JTIwcnVpbnN8ZW58MHx8fHwxNzYxMzEwNjQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ancient ruins"
     },
     {
       "id": "mahabalipuram",
       "description": "Shore Temple at Mahabalipuram",
-      "imageUrl": "https://picsum.photos/seed/mahabalipuram/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1668618873985-5293acd8db61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzaG9yZSUyMHRlbXBsZXxlbnwwfHx8fDE3NjEzMTQ0MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "shore temple"
     },
     {
       "id": "meenakshi-temple",
       "description": "Meenakshi Amman Temple in Madurai",
-      "imageUrl": "https://picsum.photos/seed/meenakshi/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1610901706842-5fb2c3e88dd4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoaW5kdSUyMHRlbXBsZXxlbnwwfHx8fDE3NjEzMTM3OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "hindu temple"
     },
     {
       "id": "mysore-palace",
       "description": "The Mysore Palace lit up at night",
-      "imageUrl": "https://picsum.photos/seed/mysore/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1688415505880-a68630e283e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyb3lhbCUyMHBhbGFjZXxlbnwwfHx8fDE3NjEzMTQ0MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "royal palace"
     },
     {
       "id": "amer-fort",
       "description": "The Amer Fort in Jaipur",
-      "imageUrl": "https://picsum.photos/seed/amerfort/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1644644860682-1f082ec55c2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbmNpZW50JTIwZm9ydHxlbnwwfHx8fDE3NjEzMTQ0MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ancient fort"
     },
     {
       "id": "hawa-mahal",
       "description": "The Hawa Mahal in Jaipur",
-      "imageUrl": "https://picsum.photos/seed/hawamahal/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1681181878800-8abf6328344e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwaW5rJTIwcGFsYWNlfGVufDB8fHx8MTc2MTMxNDQzMXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pink palace"
     },
     {
       "id": "city-palace",
       "description": "The City Palace in Jaipur",
-      "imageUrl": "https://picsum.photos/seed/citypalace/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1600324832899-4031cd16c99c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb3lhbCUyMHBhbGFjZXxlbnwwfHx8fDE3NjEzMTQ0MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "royal palace"
     },
     {
       "id": "qutub-minar",
       "description": "Qutub Minar in Delhi",
-      "imageUrl": "https://picsum.photos/seed/qutubminar/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1758628309192-e863255a1db8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0YWxsJTIwbWluYXJldHxlbnwwfHx8fDE3NjEzMTQ0MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "tall minaret"
     },
     {
       "id": "konark-sun-temple",
       "description": "Konark Sun Temple in Odisha",
-      "imageUrl": "https://picsum.photos/seed/konark/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1690313186501-445a6367d7e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdW4lMjB0ZW1wbGV8ZW58MHx8fHwxNzYxMjM4NTY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "sun temple"
     },
     {
       "id": "sanchi-stupa",
       "description": "Sanchi Stupa in Madhya Pradesh",
-      "imageUrl": "https://picsum.photos/seed/sanchi/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1676137692428-554178c5c198?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnVkZGhpc3QlMjBzdHVwYXxlbnwwfHx8fDE3NjEyMzg1NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "buddhist stupa"
     },
     {
       "id": "nalanda",
       "description": "Ruins of Nalanda University in Bihar",
-      "imageUrl": "https://picsum.photos/seed/nalanda/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1743179989107-d9724362ec37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwdW5pdmVyc2l0eXxlbnwwfHx8fDE3NjEzMTQ0MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ancient university"
     },
     {
       "id": "elephanta-caves",
       "description": "Elephanta Caves near Mumbai",
-      "imageUrl": "https://picsum.photos/seed/elephanta/800/400",
+      "imageUrl": "https://images.unsplash.com/photo-1691498118922-1c66c6cd8b7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyb2NrJTIwY2F2ZXxlbnwwfHx8fDE3NjEzMTQ0MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rock cave"
     }
   ]

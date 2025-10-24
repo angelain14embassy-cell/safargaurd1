@@ -28,39 +28,39 @@ export default function ScannerPage() {
   const resetScanner = () => {
     setResult(null);
     setShowDialog(false);
-    if(hasCameraPermission){
-      requestAnimationFrame(tick);
-    }
   }
 
-  const tick = () => {
-    if (videoRef.current && videoRef.current.readyState === videoRef.current.HAVE_ENOUGH_DATA) {
-      if (canvasRef.current) {
-        const canvas = canvasRef.current;
-        const video = videoRef.current;
-        const context = canvas.getContext('2d');
-
-        if(context) {
-          canvas.height = video.videoHeight;
-          canvas.width = video.videoWidth;
-          context.drawImage(video, 0, 0, canvas.width, canvas.height);
-          const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
-          const code = jsQR(imageData.data, imageData.width, imageData.height, {
-            inversionAttempts: 'dontInvert',
-          });
-
-          if (code && code.data) {
-            setResult(code.data);
-            setShowDialog(true);
-            return; // Stop scanning
+  useEffect(() => {
+    const tick = () => {
+      if (videoRef.current && videoRef.current.readyState === videoRef.current.HAVE_ENOUGH_DATA) {
+        if (canvasRef.current) {
+          const canvas = canvasRef.current;
+          const video = videoRef.current;
+          const context = canvas.getContext('2d');
+  
+          if(context) {
+            canvas.height = video.videoHeight;
+            canvas.width = video.videoWidth;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(imageData.data, imageData.width, imageData.height, {
+              inversionAttempts: 'dontInvert',
+            });
+  
+            if (code && code.data) {
+              setResult(code.data);
+              setShowDialog(true);
+              if (animationFrameId.current) {
+                cancelAnimationFrame(animationFrameId.current);
+              }
+              return; // Stop scanning
+            }
           }
         }
       }
-    }
-    animationFrameId.current = requestAnimationFrame(tick);
-  };
+      animationFrameId.current = requestAnimationFrame(tick);
+    };
 
-  useEffect(() => {
     const getCameraPermission = async () => {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
@@ -92,8 +92,41 @@ export default function ScannerPage() {
         stream.getTracks().forEach(track => track.stop());
       }
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [toast]);
+
+  useEffect(() => {
+    if (!showDialog && hasCameraPermission) {
+        animationFrameId.current = requestAnimationFrame(() => {
+            if (videoRef.current && videoRef.current.readyState === videoRef.current.HAVE_ENOUGH_DATA) {
+                if (canvasRef.current) {
+                    const canvas = canvasRef.current;
+                    const video = videoRef.current;
+                    const context = canvas.getContext('2d');
+
+                    if (context) {
+                        canvas.height = video.videoHeight;
+                        canvas.width = video.videoWidth;
+                        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                        const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+                        const code = jsQR(imageData.data, imageData.width, imageData.height, {
+                            inversionAttempts: 'dontInvert',
+                        });
+
+                        if (code && code.data) {
+                            setResult(code.data);
+                            setShowDialog(true);
+                            return;
+                        }
+                    }
+                }
+            }
+            if (!result) {
+                animationFrameId.current = requestAnimationFrame(tick);
+            }
+        });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showDialog, hasCameraPermission, result]);
 
 
   return (
