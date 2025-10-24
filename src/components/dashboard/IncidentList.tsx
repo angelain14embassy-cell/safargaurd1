@@ -10,6 +10,7 @@ import { Card, CardContent } from "../ui/card";
 import { cn } from "@/lib/utils";
 import { EmergencyContact } from "@/lib/data";
 import { fetchIncidents } from "@/app/actions";
+import { useInterval } from "react-use";
 
 type Incident = {
   id: string;
@@ -51,27 +52,27 @@ export function IncidentList() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const getIncidents = async () => {
+    const incidentsData = await fetchIncidents();
+    setIncidents(incidentsData as Incident[]);
+    setLoading(false);
+  }
+  
   useEffect(() => {
-    const getIncidents = async () => {
-        setLoading(true);
-        const incidentsData = await fetchIncidents();
-        setIncidents(incidentsData as Incident[]);
-        setLoading(false);
-    }
     getIncidents();
-    
-    // Optional: Poll for new incidents periodically
-    const interval = setInterval(getIncidents, 30000); // every 30 seconds
-    return () => clearInterval(interval);
-
   }, []);
+
+  useInterval(() => {
+    getIncidents();
+  }, 30000); // Poll every 30 seconds
+
 
   if (loading) {
     return (
         <Card>
             <CardContent className="p-6">
                 <div className="space-y-4">
-                    {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}
+                    {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}
                 </div>
             </CardContent>
         </Card>
