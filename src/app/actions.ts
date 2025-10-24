@@ -16,8 +16,6 @@ export async function triggerSOS(data: {
       throw new Error("User ID and location are required.");
     }
     
-    // In a real app, user history and contacts would be fetched for the specific user.
-    // For this demo, we'll use static data.
     const allIncidents = await getIncidentsFromDB();
     const userHistoryIncidents = allIncidents.filter(inc => inc.userId === userId).slice(0, 5);
     
@@ -38,10 +36,8 @@ export async function triggerSOS(data: {
       emergencyContacts,
     };
     
-    // Call AI to analyze data
     const analysis = await analyzeSOSIncidentData(incidentData);
 
-    // Save to Firebase Realtime Database
     const result = await saveIncident({
       ...incidentData,
       ...analysis,
