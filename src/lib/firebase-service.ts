@@ -1,33 +1,12 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import admin from './firebase-admin';
-
-// This function ensures Firebase Admin is initialized only once.
-function initializeFirebaseAdmin() {
-  if (!admin.apps.length) {
-    const serviceAccountString = process.env.FIREBASE_SERVICE_ACCOUNT_KEY_JSON;
-    if (!serviceAccountString) {
-      throw new Error('FIREBASE_SERVICE_ACCOUNT_KEY_JSON environment variable is not set or is empty.');
-    }
-    try {
-      const serviceAccount = JSON.parse(serviceAccountString);
-      admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
-        databaseURL: "https://safargaurd-demo-default-rtdb.firebaseio.com",
-      });
-    } catch (error) {
-      console.error('Firebase admin initialization error:', error);
-      throw new Error('Failed to initialize Firebase Admin SDK.');
-    }
-  }
-  return admin;
-}
+import { initializeFirebaseAdmin } from './firebase-admin';
 
 export async function getIncidents() {
   try {
-    const adminApp = initializeFirebaseAdmin();
-    const db = adminApp.database();
+    const admin = initializeFirebaseAdmin();
+    const db = admin.database();
     const ref = db.ref('incidents');
     const snapshot = await ref.orderByChild('timestamp').limitToLast(50).get();
     if (snapshot.exists()) {
@@ -43,14 +22,15 @@ export async function getIncidents() {
     return [];
   } catch (error) {
     console.error('Error fetching incidents:', error);
+    // In a real app, you might want to throw the error or handle it differently
     return [];
   }
 }
 
 export async function saveIncident(incidentData: any) {
   try {
-    const adminApp = initializeFirebaseAdmin();
-    const db = adminApp.database();
+    const admin = initializeFirebaseAdmin();
+    const db = admin.database();
     const ref = db.ref('incidents');
     const newIncidentRef = ref.push();
     await newIncidentRef.set(incidentData);
