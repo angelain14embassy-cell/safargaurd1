@@ -11,6 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { findNearbyPoliceStation } from '../tools/find-nearby-places';
+import type { EmergencyContact } from '@/lib/data';
 
 const EmergencyContactSchema = z.object({
   id: z.string(),
@@ -45,7 +46,7 @@ const AnalyzeSOSIncidentDataOutputSchema = z.object({
     .boolean()
     .describe('Whether the incident is likely a false alarm.'),
   recommendation:
-    z.string().describe('A recommendation on whether the alert warrants immediate escalation, and should an SMS be sent to the contacts.'),
+    z.string().describe('A recommendation on whether the alert warrants immediate escalation, and if an SMS should be sent to the contacts.'),
   reasoning: z
     .string()
     .describe("The AI's reasoning behind the priority and false alarm assessment."),
@@ -78,11 +79,13 @@ const prompt = ai.definePrompt({
     - Name: {{this.name}}, Relationship: {{this.relationship}}, Phone: {{this.phone}}
     {{/each}}
 
-  Based on this data, determine the priority (high, medium, or low) of the incident,
+  Your primary task is to use the provided tools to find the nearest police station to the incident's coordinates.
+  You MUST call the 'findNearbyPoliceStation' tool with the provided latitude and longitude.
+  Populate the 'responsiveTeam' field in the output with the exact details returned by the tool.
+
+  After finding the responsive team, determine the priority (high, medium, or low) of the incident,
   whether it is a potential false alarm, and a recommendation on whether the alert
   warrants immediate escalation and if an SMS should be sent to the emergency contacts.
-  
-  Most importantly, use the available tools to find the nearest police station to the incident's coordinates and populate the 'responsiveTeam' field in the output with its details.
   
   Provide a brief explanation of your reasoning for the priority and false alarm assessment.`,
 });
