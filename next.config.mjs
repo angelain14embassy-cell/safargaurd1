@@ -1,12 +1,10 @@
 import createNextIntlPlugin from 'next-intl/plugin';
-import {config} from 'dotenv';
-
-config();
 
 const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  /* config options here */
   typescript: {
     ignoreBuildErrors: true,
   },

@@ -3,10 +3,11 @@
 import { analyzeSOSIncidentData, AnalyzeSOSIncidentDataInput } from '@/ai/flows/analyze-sos-incident-data';
 import { getLocalNews } from '@/ai/flows/get-local-news-flow';
 import { getPlaceHistory, GetPlaceHistoryInput } from '@/ai/flows/get-place-history-flow';
-import { database } from '@/lib/firebase';
-import { ref, push, set, get, query, orderByChild, equalTo, limitToLast } from 'firebase/database';
+import { db } from '@/lib/firebase-admin';
 import { revalidatePath } from 'next/cache';
 import { emergencyContacts } from '@/lib/data';
+import { get, ref, child, push, set, limitToLast, query, orderByChild, equalTo } from 'firebase/database';
+
 
 export async function triggerSOS(data: {
   userId: string;
@@ -19,14 +20,16 @@ export async function triggerSOS(data: {
       throw new Error("User ID and location are required.");
     }
     
-    const incidentsRef = ref(database, 'incidents');
+    const incidentsRef = ref(db, 'incidents');
     const userHistoryQuery = query(
-      incidentsRef,
-      orderByChild('userId'),
-      equalTo(userId),
-      limitToLast(5)
+        incidentsRef,
+        orderByChild('userId'),
+        equalTo(userId),
+        limitToLast(5)
     );
+
     const snapshot = await get(userHistoryQuery);
+    
     let userHistory = "No past incidents.";
     if (snapshot.exists()) {
         const incidents = snapshot.val();
@@ -45,10 +48,8 @@ export async function triggerSOS(data: {
       emergencyContacts: emergencyContacts,
     };
     
-    // Call AI to analyze data
     const analysis = await analyzeSOSIncidentData(incidentDataForAI);
 
-    // Save to Firebase Realtime Database
     const newIncidentRef = push(incidentsRef);
     await set(newIncidentRef, {
       userId,

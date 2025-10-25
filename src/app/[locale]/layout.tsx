@@ -4,18 +4,13 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import {NextIntlClientProvider} from 'next-intl';
-import {getLocale, getMessages} from 'next-intl/server';
-import {locales} from '@/navigation';
-import {notFound} from 'next/navigation';
+import {getMessages} from 'next-intl/server';
+import {getLocale} from 'next-intl/server';
 
 export const metadata: Metadata = {
   title: 'SAFARGAURD',
   description: 'Your trusted travel safety companion.',
 };
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({locale}));
-}
 
 export default async function RootLayout({
   children,
@@ -25,12 +20,6 @@ export default async function RootLayout({
   params: {locale: string};
 }>) {
   const locale = await getLocale();
-
-  // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(params.locale as any)) {
-    notFound();
-  }
-  
   const messages = await getMessages();
 
   return (
